@@ -1,10 +1,3 @@
-"use client";
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-import { useGSAP } from "@gsap/react";
 import {
   ClipboardList,
   ScanSearch,
@@ -12,8 +5,6 @@ import {
   ShieldCheck,
   Shield,
 } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, useGSAP);
 
 const STEPS = [
   {
@@ -57,461 +48,34 @@ const BRANCHES = [
   "M500 330 C610 310 875 300 875 108",
 ];
 
-const HEADING = "Every step builds protection";
-
-/* ==========================================================================
-   Process section
-   ========================================================================== */
-
 export default function Process() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const section = sectionRef.current;
-      if (!section) return;
-
-      const mm = gsap.matchMedia();
-
-      const once = (trigger: string, start = "top 85%") => ({
-        trigger,
-        start,
-        once: true,
-      });
-
-      /* ---------- Heading (all screens) - Sped up ---------- */
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".process-word", {
-          yPercent: 110,
-          opacity: 0,
-          rotateX: -25,
-          duration: 0.55,
-          ease: "power4.out",
-          stagger: 0.04,
-          scrollTrigger: once(".process-head"),
-        });
-
-        gsap.from(".process-head-p", {
-          y: 14,
-          opacity: 0,
-          duration: 0.5,
-          delay: 0.1,
-          ease: "power3.out",
-          scrollTrigger: once(".process-head"),
-        });
-      });
-
-      /* ---------- Desktop network tree - Sped up ---------- */
-      mm.add(
-        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          const branches = gsap.utils.toArray<SVGPathElement>(
-            ".pr-desktop .network-branch",
-          );
-
-          branches.forEach((path) => {
-            const length = path.getTotalLength();
-            gsap.set(path, {
-              strokeDasharray: length,
-              strokeDashoffset: length,
-            });
-          });
-
-          gsap.set(".pr-desktop .network-particle", { opacity: 0 });
-
-          gsap
-            .timeline({
-              scrollTrigger: once(".pr-desktop", "top 78%"),
-            })
-            .from(".pr-desktop .network-root", {
-              scale: 0.75,
-              opacity: 0,
-              duration: 0.5,
-              ease: "back.out(1.7)",
-            })
-            .to(
-              branches,
-              {
-                strokeDashoffset: 0,
-                duration: 0.7,
-                stagger: 0.06,
-                ease: "power2.inOut",
-              },
-              "-=0.1",
-            )
-            .from(
-              ".pr-desktop .network-node",
-              {
-                scale: 0.5,
-                opacity: 0,
-                duration: 0.35,
-                stagger: 0.08,
-                ease: "back.out(2)",
-              },
-              "-=0.55",
-            )
-            .from(
-              ".pr-desktop .network-text",
-              {
-                y: 14,
-                opacity: 0,
-                duration: 0.45,
-                stagger: 0.07,
-                ease: "power3.out",
-              },
-              "-=0.35",
-            );
-
-          // Particles travelling along each branch (faster travel)
-          const particleTweens: gsap.core.Timeline[] = [];
-
-          branches.forEach((path, index) => {
-            const particle = path.parentElement?.querySelector(
-              ".network-particle",
-            );
-            if (!particle) return;
-
-            const tl = gsap.timeline({
-              repeat: -1,
-              repeatDelay: 0.4,
-              delay: 1 + index * 0.2,
-            });
-
-            tl.to(particle, { opacity: 1, duration: 0.15 })
-              .to(
-                particle,
-                {
-                  motionPath: {
-                    path,
-                    align: path,
-                    alignOrigin: [0.5, 0.5],
-                  },
-                  duration: 1.6 + index * 0.15,
-                  ease: "none",
-                },
-                "<",
-              )
-              .to(particle, { opacity: 0, duration: 0.15 }, ">-0.15");
-
-            particleTweens.push(tl);
-          });
-
-          gsap.to(".pr-desktop .network-root-glow", {
-            opacity: 0.8,
-            scale: 1.18,
-            duration: 1.5,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          });
-
-          gsap.to(".pr-desktop .network-orbit", {
-            rotate: 360,
-            duration: 18,
-            repeat: -1,
-            ease: "none",
-            transformOrigin: "50% 50%",
-          });
-
-          // Hover feedback: card lifts, node scales, branch brightens
-          const cards = gsap.utils.toArray<HTMLElement>(
-            ".pr-desktop .network-card",
-          );
-          const nodes = gsap.utils.toArray<HTMLElement>(
-            ".pr-desktop .network-node",
-          );
-          const cleanups: Array<() => void> = [];
-
-          cards.forEach((card, index) => {
-            const node = nodes[index];
-            const branch = branches[index];
-
-            const activate = () => {
-              gsap.to(card, { y: -5, duration: 0.25, ease: "power2.out" });
-              if (node)
-                gsap.to(node, {
-                  scale: 1.12,
-                  duration: 0.25,
-                  ease: "back.out(2)",
-                });
-              if (branch) gsap.to(branch, { opacity: 1, duration: 0.2 });
-            };
-
-            const deactivate = () => {
-              gsap.to(card, { y: 0, duration: 0.25, ease: "power2.out" });
-              if (node) gsap.to(node, { scale: 1, duration: 0.25 });
-              if (branch) gsap.to(branch, { opacity: 0.45, duration: 0.25 });
-            };
-
-            card.addEventListener("mouseenter", activate);
-            card.addEventListener("mouseleave", deactivate);
-            card.addEventListener("focusin", activate);
-            card.addEventListener("focusout", deactivate);
-
-            cleanups.push(() => {
-              card.removeEventListener("mouseenter", activate);
-              card.removeEventListener("mouseleave", deactivate);
-              card.removeEventListener("focusin", activate);
-              card.removeEventListener("focusout", deactivate);
-            });
-          });
-
-          return () => {
-            cleanups.forEach((fn) => fn());
-            particleTweens.forEach((tl) => tl.kill());
-          };
-        },
-      );
-
-      /* ---------- Mobile timeline - Sped up ---------- */
-      mm.add(
-        "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          gsap.set(".pr-mobile .network-line", {
-            scaleY: 0,
-            transformOrigin: "top",
-          });
-
-          gsap
-            .timeline({ scrollTrigger: once(".pr-mobile", "top 85%") })
-            .to(".pr-mobile .network-line", {
-              scaleY: 1,
-              duration: 0.7,
-              ease: "power2.inOut",
-            })
-            .from(
-              ".pr-mobile .network-node",
-              {
-                scale: 0.5,
-                opacity: 0,
-                duration: 0.35,
-                stagger: 0.08,
-                ease: "back.out(2)",
-              },
-              "-=0.5",
-            )
-            .from(
-              ".pr-mobile .network-text",
-              {
-                y: 12,
-                opacity: 0,
-                duration: 0.4,
-                stagger: 0.08,
-                ease: "power3.out",
-              },
-              "-=0.45",
-            )
-            .from(
-              ".pr-mobile .network-root",
-              {
-                y: 12,
-                opacity: 0,
-                duration: 0.4,
-                ease: "power3.out",
-              },
-              "-=0.2",
-            );
-        },
-      );
-
-      return () => mm.revert();
-    },
-    { scope: sectionRef },
-  );
-
   return (
     <section
-      ref={sectionRef}
       id="process"
       aria-label="Our process"
-      className="section process-sec relative overflow-x-clip"
+      className="relative w-full overflow-x-clip bg-bg pt-8 pb-14 md:pt-10 md:pb-20 lg:pt-12 lg:pb-24"
     >
-      <style>{`
-        /* ----------------------------------------------------------
-           Heading color (dark = electric, light = deep cyan)
-        ---------------------------------------------------------- */
-
-        .process-sec {
-          --process-h2: #1ce8f0;
-        }
-
-        .light .process-sec {
-          --process-h2: #07505a;
-        }
-
-        /* ----------------------------------------------------------
-           Compact spacing
-        ---------------------------------------------------------- */
-
-        .section.process-sec {
-          padding-top: 1.5rem;
-          padding-bottom: 2.5rem;
-        }
-
-        @media (min-width: 640px) {
-          .section.process-sec {
-            padding-top: 2rem;
-            padding-bottom: 3rem;
-          }
-        }
-
-        @media (min-width: 1024px) {
-          .section.process-sec {
-            padding-top: 2.5rem;
-            padding-bottom: 3.5rem;
-          }
-        }
-
-        .process-sec .process-head,
-        .process-sec .process-head h2 {
-          margin-top: 0;
-        }
-
-        /* ----------------------------------------------------------
-           Theme-aware network
-        ---------------------------------------------------------- */
-
-        .network-branch {
-          stroke: var(--accent);
-          opacity: .45;
-        }
-
-        .network-particle {
-          fill: var(--accent);
-        }
-
-        .network-trunk {
-          stroke: var(--accent);
-          opacity: .5;
-        }
-
-        .network-node {
-          background: var(--bg);
-          border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--edge));
-          color: var(--accent);
-          box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 12%, transparent);
-          transition: border-color 200ms ease, background-color 200ms ease;
-        }
-
-        .network-card:hover .network-node,
-        .network-card:focus-within .network-node {
-          border-color: var(--accent);
-          background: var(--accent-soft);
-        }
-
-        .network-node-ring {
-          position: absolute;
-          inset: 6px;
-          border-radius: 9999px;
-          border: 1px solid var(--edge);
-          pointer-events: none;
-        }
-
-        .network-badge {
-          position: absolute;
-          top: -4px;
-          right: -4px;
-          padding: 2px 6px;
-          border-radius: 9999px;
-          border: 2px solid var(--bg);
-          background: var(--accent);
-          color: var(--bg);
-          font-size: 8px;
-          font-weight: 700;
-          line-height: 1.2;
-        }
-
-        .network-root-hub {
-          background: var(--bg);
-          border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--edge));
-          box-shadow: 0 0 35px color-mix(in srgb, var(--accent) 14%, transparent);
-          color: var(--accent);
-        }
-
-        .network-root-glow {
-          border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
-          opacity: .4;
-        }
-
-        .network-orbit {
-          border: 1px dashed color-mix(in srgb, var(--accent) 30%, transparent);
-        }
-
-        .network-detail {
-          color: var(--accent);
-          opacity: .85;
-        }
-
-        .network-card h3 {
-          transition: color 200ms ease;
-        }
-
-        .network-card:hover h3,
-        .network-card:focus-within h3 {
-          color: var(--accent);
-        }
-
-        .network-line {
-          background: linear-gradient(
-            to bottom,
-            color-mix(in srgb, var(--accent) 70%, transparent),
-            color-mix(in srgb, var(--accent) 35%, transparent) 60%,
-            transparent
-          );
-        }
-
-        .network-outcome {
-          background: var(--accent-soft);
-          border: 1px solid var(--edge);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .network-node,
-          .network-card h3 {
-            transition-duration: .01ms !important;
-          }
-        }
-      `}</style>
-
-      {/* Ambient theme-aware glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[45%] size-[420px] -translate-x-1/2 rounded-full opacity-50 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in srgb, var(--accent) 13%, transparent) 0%, transparent 68%)",
-        }}
-      />
-
-      <div className="container-x relative z-10">
+      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Section heading */}
-        <div className="section-head section-head--center process-head mb-8 lg:mb-10">
-          <h2
-            aria-label={HEADING}
-            className="t-h2 text-3xl font-semibold leading-tight sm:text-4xl lg:text-[2.65rem]"
-            style={{ color: "var(--process-h2)" }}
-          >
-            {HEADING.split(" ").map((word, index) => (
-              <span
-                key={word + index}
-                aria-hidden="true"
-                className="mr-[0.2em] inline-block overflow-hidden align-bottom"
-              >
-                <span className="process-word inline-block">{word}</span>
-              </span>
-            ))}
+        <div className="mx-auto mb-12 flex max-w-[640px] flex-col items-center gap-3 text-center lg:mb-16">
+          <span className="inline-flex items-center gap-2 rounded-pill border border-electric/25 bg-softwhite px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-deepcyan shadow-[6px_6px_14px_rgba(6,28,60,0.08),-6px_-6px_14px_rgba(255,255,255,0.9)]">
+            <span className="size-1.5 rounded-full bg-orange" />
+            Our Process
+          </span>
+
+          <h2 className="font-display text-[1.8rem] font-semibold leading-[1.15] tracking-[-0.02em] text-midnight sm:text-[2.25rem] lg:text-[2.6rem]">
+            Every step builds <span className="text-electric">protection</span>
           </h2>
 
-          <p className="process-head-p mt-2.5 max-w-[54ch] text-center text-[12px] leading-relaxed text-fg-muted">
-            From the first conversation to the final installation, every
-            stage is connected by one goal: your security.
+          <p className="max-w-[52ch] text-[0.95rem] leading-relaxed text-fg-muted md:text-base">
+            From the first conversation to the final installation, every stage
+            is connected by one goal: your security.
           </p>
         </div>
 
-        {/* Desktop / tablet network tree */}
-        <div className="pr-desktop relative mx-auto hidden max-w-[1120px] md:block">
+        {/* Desktop / tablet tree */}
+        <div className="relative mx-auto hidden max-w-[1140px] md:block">
           <div className="relative">
-            {/* SVG branching system */}
             <svg
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               viewBox="0 0 1000 440"
@@ -519,105 +83,114 @@ export default function Process() {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              <defs>
-                <filter
-                  id="networkGlow"
-                  x="-50%"
-                  y="-50%"
-                  width="200%"
-                  height="200%"
-                >
-                  <feGaussianBlur stdDeviation="3" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-
               <path
-                className="network-trunk"
                 d="M500 398 L500 330"
-                strokeWidth="2"
+                stroke="#1095C0"
+                strokeOpacity="0.65"
+                strokeWidth="2.2"
                 strokeLinecap="round"
               />
-
               {BRANCHES.map((d) => (
-                <g key={d}>
-                  <path
-                    className="network-branch"
-                    d={d}
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    filter="url(#networkGlow)"
-                  />
-                  <circle
-                    className="network-particle"
-                    r="3"
-                    filter="url(#networkGlow)"
-                  />
-                </g>
+                <path
+                  key={d}
+                  d={d}
+                  stroke="#1095C0"
+                  strokeOpacity="0.42"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                />
               ))}
             </svg>
 
-            {/* Stage cards */}
-            <div className="relative z-10 grid grid-cols-4 gap-5 lg:gap-8">
+            <div className="relative z-10 grid grid-cols-4 gap-5 lg:gap-7">
               {STEPS.map((step) => {
                 const Icon = step.icon;
-
                 return (
                   <article
                     key={step.number}
-                    tabIndex={0}
-                    className="network-card relative flex flex-col items-center text-center outline-none"
+                    className="group relative flex flex-col items-center overflow-hidden rounded-tl-[36px] rounded-br-[36px] border border-midnight/10 bg-softwhite px-5 py-6 text-center shadow-[12px_12px_28px_rgba(6,28,60,0.12),-10px_-10px_24px_rgba(255,255,255,0.92),inset_0_1px_0_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1.5 hover:border-electric/50 hover:shadow-[16px_18px_36px_rgba(6,28,60,0.16),-10px_-10px_26px_rgba(255,255,255,0.95),0_14px_32px_-12px_rgba(16,149,192,0.32)]"
                   >
-                    <div className="network-node relative mb-6 flex size-[68px] items-center justify-center rounded-full">
-                      <div className="network-node-ring" aria-hidden="true" />
-                      <Icon size={23} strokeWidth={1.5} aria-hidden="true" />
-                      <span className="network-badge font-display">
+                    {/* Curved top & right edge highlights */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-deepcyan via-electric to-midnight opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 right-0 w-[2px] bg-gradient-to-b from-electric/35 via-transparent to-electric/20 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+
+                    {/* Top-right & bottom-left wavy electric accents */}
+                    <svg
+                      viewBox="0 0 140 90"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-1 -top-1 h-16 w-24 opacity-75 transition-transform duration-300 group-hover:scale-105"
+                    >
+                      <path
+                        d="M 14 0 C 26 28, 56 18, 70 46 C 84 74, 114 64, 140 90 L 140 0 Z"
+                        fill="#1095C0"
+                        fillOpacity="0.14"
+                      />
+                      <path
+                        d="M 14 0 C 26 28, 56 18, 70 46 C 84 74, 114 64, 140 90"
+                        stroke="#1095C0"
+                        strokeOpacity="0.45"
+                        strokeWidth="1.8"
+                        fill="none"
+                      />
+                    </svg>
+
+                    <svg
+                      viewBox="0 0 140 90"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-1 -left-1 h-16 w-24 opacity-75 transition-transform duration-300 group-hover:scale-105"
+                    >
+                      <path
+                        d="M 0 0 C 26 26, 56 16, 70 44 C 84 72, 114 62, 126 90 L 0 90 Z"
+                        fill="#0F4B73"
+                        fillOpacity="0.16"
+                      />
+                      <path
+                        d="M 0 0 C 26 26, 56 16, 70 44 C 84 72, 114 62, 126 90"
+                        stroke="#1095C0"
+                        strokeOpacity="0.42"
+                        strokeWidth="1.8"
+                        fill="none"
+                      />
+                    </svg>
+
+                    <div className="relative z-10 flex size-[68px] items-center justify-center rounded-tl-2xl rounded-br-2xl border border-electric/25 bg-bg text-deepcyan shadow-[5px_5px_12px_rgba(6,28,60,0.1),-4px_-4px_10px_rgba(255,255,255,0.95)] transition-all duration-300 group-hover:scale-105 group-hover:border-electric group-hover:bg-electric group-hover:text-softwhite group-hover:shadow-[0_10px_22px_-6px_rgba(16,149,192,0.55)]">
+                      <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
+                      <span className="absolute -right-2 -top-2 rounded-full border-2 border-softwhite bg-midnight px-2 py-0.5 font-mono text-[10px] font-semibold leading-none text-electric shadow-[0_4px_10px_rgba(6,28,60,0.25)] transition-colors duration-300 group-hover:bg-deepcyan group-hover:text-softwhite">
                         {step.number}
                       </span>
                     </div>
 
-                    <div className="network-text flex flex-col items-center">
-                      <span className="network-detail mb-2 text-[11px] font-medium tracking-wide">
-                        {step.detail}
-                      </span>
+                    <span className="relative z-10 mt-4 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-electric">
+                      {step.detail}
+                    </span>
 
-                      <h3
-                        className="font-display text-[1rem] font-semibold leading-snug tracking-tight sm:text-[1.0625rem]"
-                        style={{ color: "var(--process-h2)" }}
-                      >
-                        {step.title}
-                      </h3>
+                    <h3 className="relative z-10 mt-1 font-display text-lg font-semibold leading-snug text-midnight transition-colors duration-300 group-hover:text-deepcyan">
+                      {step.title}
+                    </h3>
 
-                      <p className="mt-2 max-w-[225px] text-[12px] leading-[1.6] text-fg-muted">
-                        {step.description}
-                      </p>
-                    </div>
+                    <p className="relative z-10 mt-2 max-w-[235px] text-[0.875rem] leading-[1.6] text-fg-muted">
+                      {step.description}
+                    </p>
                   </article>
                 );
               })}
             </div>
 
-            {/* Central root hub */}
-            <div className="network-root relative z-20 mx-auto mt-12 flex w-fit flex-col items-center lg:mt-14">
-              <div className="network-root-hub relative flex size-[76px] items-center justify-center rounded-full">
-                <div
-                  className="network-root-glow absolute -inset-3 rounded-full"
-                  aria-hidden="true"
-                />
-                <div
-                  className="network-orbit absolute -inset-1.5 rounded-full"
-                  aria-hidden="true"
-                />
-                <Shield size={29} strokeWidth={1.35} aria-hidden="true" />
+            {/* Root hub */}
+            <div className="group/hub relative z-20 mx-auto mt-12 flex w-fit flex-col items-center gap-1 lg:mt-14">
+              <div className="flex size-[78px] items-center justify-center rounded-full bg-midnight text-electric ring-4 ring-electric/25 shadow-[10px_12px_26px_rgba(6,28,60,0.32),-6px_-6px_16px_rgba(255,255,255,0.85),0_12px_28px_-6px_rgba(16,149,192,0.45)] transition-all duration-300 group-hover/hub:-translate-y-0.5 group-hover/hub:ring-electric/45">
+                <Shield size={30} strokeWidth={1.6} aria-hidden="true" />
               </div>
-
-              <span className="mt-4 font-display text-sm font-medium text-fg">
+              <span className="mt-3 font-display text-base font-semibold text-midnight">
                 Your property
               </span>
-              <span className="mt-0.5 text-xs text-fg-muted">
+              <span className="text-xs text-fg-muted">
                 The centre of every system we build
               </span>
             </div>
@@ -625,38 +198,32 @@ export default function Process() {
         </div>
 
         {/* Mobile timeline */}
-        <div className="pr-mobile relative mx-auto max-w-[460px] md:hidden">
+        <div className="relative mx-auto max-w-[460px] md:hidden">
           <div
             aria-hidden="true"
-            className="network-line absolute bottom-[88px] left-[26px] top-8 w-px"
+            className="absolute bottom-[92px] left-[26px] top-8 w-px bg-electric/40"
           />
 
-          <ol className="space-y-8">
+          <ol className="flex flex-col gap-6">
             {STEPS.map((step) => {
               const Icon = step.icon;
-
               return (
-                <li key={step.number} className="relative flex gap-5">
-                  <div className="network-node relative z-10 flex size-[54px] shrink-0 items-center justify-center rounded-full">
-                    <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-                    <span className="network-badge font-display">
+                <li key={step.number} className="relative flex gap-4">
+                  <div className="relative z-10 flex size-[54px] shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-electric/25 bg-softwhite text-deepcyan shadow-[6px_6px_14px_rgba(6,28,60,0.12),-4px_-4px_10px_rgba(255,255,255,0.92)]">
+                    <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                    <span className="absolute -right-1.5 -top-1.5 rounded-full border-2 border-bg bg-midnight px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-electric">
                       {step.number}
                     </span>
                   </div>
 
-                  <div className="network-text flex-1 pb-1">
-                    <span className="network-detail text-[11px] font-medium tracking-wide">
+                  <div className="flex flex-1 flex-col gap-1 rounded-tl-[24px] rounded-br-[24px] border border-midnight/10 bg-softwhite p-4 shadow-[8px_8px_20px_rgba(6,28,60,0.1),-6px_-6px_14px_rgba(255,255,255,0.9)]">
+                    <span className="text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-electric">
                       {step.detail}
                     </span>
-
-                    <h3
-                      className="mt-1 font-display text-[1rem] font-semibold leading-snug tracking-tight"
-                      style={{ color: "var(--process-h2)" }}
-                    >
+                    <h3 className="font-display text-base font-semibold leading-snug text-midnight">
                       {step.title}
                     </h3>
-
-                    <p className="mt-2 max-w-[34ch] text-[12px] leading-[1.6] text-fg-muted">
+                    <p className="text-[0.875rem] leading-[1.6] text-fg-muted">
                       {step.description}
                     </p>
                   </div>
@@ -665,12 +232,11 @@ export default function Process() {
             })}
           </ol>
 
-          <div className="network-root network-outcome mt-8 flex items-center gap-4 rounded-xl p-4">
-            <div className="network-root-hub flex size-12 shrink-0 items-center justify-center rounded-full">
+          <div className="mt-7 flex items-center gap-4 rounded-tl-[24px] rounded-br-[24px] border border-midnight/10 bg-softwhite p-4 shadow-[8px_8px_20px_rgba(6,28,60,0.1),-6px_-6px_14px_rgba(255,255,255,0.9)]">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-midnight text-electric ring-2 ring-electric/30">
               <Shield size={21} aria-hidden="true" />
             </div>
-
-            <span className="font-display text-sm font-medium text-fg">
+            <span className="font-display text-sm font-semibold text-midnight">
               BlackEyes. Smart solutions for all.
             </span>
           </div>

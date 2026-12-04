@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/lib/site";
 import Logo from "./Logo";
-import ThemeToggle from "./ThemeToggle";
 
 const CLOSE_DELAY = 140; // ms, prevents flicker when the cursor crosses gaps
 
@@ -106,89 +105,22 @@ export default function Header() {
   };
 
   const linkBase =
-    "relative inline-flex items-center gap-1 py-1.5 text-[0.875rem] font-medium tracking-[0.01em] transition-colors duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-accent hover:after:scale-x-100";
+    "relative inline-flex items-center gap-1 py-1.5 text-[0.875rem] font-medium tracking-[0.01em] transition-colors duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-electric after:transition-transform duration-300 hover:text-electric hover:after:scale-x-100";
+
+  const buttonClass =
+    "inline-flex h-10 items-center justify-center rounded-pill bg-orange px-5 text-sm font-medium whitespace-nowrap text-softwhite transition-colors duration-300 hover:bg-midnight";
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 w-full">
-      <style>{`
-        .header-bar {
-          width: 100%;
-          max-width: none;
-          margin: 0;
-          border-radius: 0 !important;
-          border-left: 0 !important;
-          border-right: 0 !important;
-          border-top: 0 !important;
-        }
-
-        .header-bar .btn,
-        .header-mobile .btn {
-          min-height: 0;
-          padding: 0.5rem 1.1rem;
-          font-size: 0.875rem;
-          line-height: 1.2;
-          gap: 0.4rem;
-        }
-
-        .header-mobile .btn {
-          padding: 0.65rem 1.1rem;
-          font-size: 0.875rem;
-        }
-
-        html.light .header-bar {
-          background: rgba(255, 255, 255, 0.94);
-          border-bottom: 1px solid rgba(7, 80, 90, 0.14) !important;
-          box-shadow: 0 8px 24px -16px rgba(0, 8, 24, 0.25);
-        }
-
-        .header-dropdown {
-          background: color-mix(in srgb, var(--bg) 94%, transparent);
-          border: 1px solid var(--edge);
-          box-shadow: var(--glass-shadow);
-          -webkit-backdrop-filter: blur(20px);
-          backdrop-filter: blur(20px);
-        }
-
-        html.light .header-dropdown {
-          background: #ffffff;
-          border-color: rgba(7, 80, 90, 0.18);
-          box-shadow:
-            0 20px 40px -16px rgba(0, 8, 24, 0.28),
-            0 4px 12px -6px rgba(0, 8, 24, 0.12);
-        }
-
-        html.light .header-dropdown a:hover,
-        html.light .header-dropdown a:focus-visible {
-          background: rgba(7, 80, 90, 0.08);
-          color: #07505a;
-        }
-
-        .header-mobile {
-          background: color-mix(in srgb, var(--bg) 96%, transparent);
-        }
-
-        html.light .header-mobile {
-          background: rgba(244, 248, 250, 0.98);
-        }
-
-        html.light .header-mobile .btn--primary {
-          color: #f0f0f0;
-        }
-
-        html.light .header-menu-btn {
-          background: #ffffff;
-          border-color: rgba(7, 80, 90, 0.22);
-          color: #000810;
-        }
-      `}</style>
-
       {/* Bar: logo left | nav center | actions right */}
       <div
-        className={`glass glass-bar header-bar relative z-50 w-full transition-[height] duration-500 ${
-          scrolled ? "h-[3.75rem]" : "h-[4.25rem] md:h-[4.75rem]"
+        className={`relative z-50 w-full border-b border-midnight/10 bg-white transition-[height] duration-500 ${
+          scrolled
+            ? "h-[3.75rem] shadow-[0_8px_24px_-16px_rgba(6,28,60,0.25)]"
+            : "h-[4.25rem] md:h-[4.75rem]"
         }`}
       >
-        <div className="grid h-full w-full grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+        <div className="mx-auto grid h-full w-full max-w-[1600px] grid-cols-[1fr_auto] items-center gap-3 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:px-12 xl:px-16">
           {/* Left: logo */}
           <Link
             href="/"
@@ -206,7 +138,7 @@ export default function Header() {
           {/* Center: desktop nav */}
           <nav
             aria-label="Primary"
-            className="hidden items-center justify-self-center gap-5 lg:flex xl:gap-7"
+            className="hidden items-center justify-self-center gap-6 lg:flex xl:gap-8"
           >
             {NAV_LINKS.map((item) => {
               const mappedHref = getMappedHref(item.href);
@@ -236,8 +168,8 @@ export default function Header() {
                       aria-current={active ? "page" : undefined}
                       className={`${linkBase} ${
                         active || dropdownOpen
-                          ? "text-accent after:scale-x-100"
-                          : "text-fg"
+                          ? "text-electric after:scale-x-100"
+                          : "text-midnight"
                       }`}
                     >
                       {item.label}
@@ -257,13 +189,13 @@ export default function Header() {
                           : "invisible translate-y-2 opacity-0"
                       }`}
                     >
-                      <ul className="header-dropdown rounded-xl p-1.5">
+                      <ul className="rounded-xl border border-midnight/10 bg-white p-1.5 shadow-[0_20px_40px_-16px_rgba(6,28,60,0.28)]">
                         {SERVICES.map((service) => (
                           <li key={service.slug}>
                             <Link
                               href={service.href}
                               onClick={() => setDropdownOpen(false)}
-                              className="block rounded-lg px-3 py-1.5 text-[0.875rem] font-medium text-fg transition-[background-color,color] duration-200 hover:bg-accent-soft hover:text-accent focus-visible:bg-accent-soft focus-visible:text-accent"
+                              className="block rounded-lg px-3 py-2 text-[0.875rem] font-medium text-midnight transition-[background-color,color] duration-200 hover:bg-silver hover:text-electric focus-visible:bg-silver focus-visible:text-electric"
                             >
                               {service.title}
                             </Link>
@@ -281,7 +213,7 @@ export default function Header() {
                   href={mappedHref}
                   aria-current={active ? "page" : undefined}
                   className={`${linkBase} ${
-                    active ? "text-accent after:scale-x-100" : "text-fg"
+                    active ? "text-electric after:scale-x-100" : "text-midnight"
                   }`}
                 >
                   {item.label}
@@ -290,11 +222,10 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Right: theme toggle + Get a Quote */}
-          <div className="flex items-center gap-2 justify-self-end md:gap-3">
-            <ThemeToggle />
+          {/* Right: Book a meeting + mobile menu button */}
+          <div className="flex items-center gap-3 justify-self-end">
             <div className="hidden sm:block">
-              <Link href="/meeting" className="btn btn--primary">
+              <Link href="/meeting" className={buttonClass}>
                 Book a meeting
               </Link>
             </div>
@@ -304,7 +235,7 @@ export default function Header() {
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              className="header-menu-btn inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-edge bg-accent-soft text-fg transition-[color,border-color] duration-300 hover:border-accent hover:text-accent lg:hidden"
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-midnight/15 bg-white text-midnight transition-[color,border-color] duration-300 hover:border-electric hover:text-electric lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -316,16 +247,16 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile menu with improved top breathing room / spacing */}
+      {/* Mobile menu */}
       <div
         id="mobile-menu"
         data-lenis-prevent
-        className={`header-mobile fixed inset-0 z-40 overflow-y-auto overscroll-contain pb-12 pt-24 sm:pt-32 backdrop-blur-xl transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-white pb-12 pt-24 transition-[opacity,visibility] duration-300 sm:pt-32 lg:hidden ${
           mobileOpen ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <nav aria-label="Mobile" className="w-full px-4 sm:px-6 lg:px-8 mt-4 sm:mt-6">
-          <ul className="flex flex-col divide-y divide-edge border-y border-edge">
+        <nav aria-label="Mobile" className="mt-4 w-full px-5 sm:mt-6 sm:px-8">
+          <ul className="flex flex-col divide-y divide-midnight/10 border-y border-midnight/10">
             {NAV_LINKS.map((item) => {
               const mappedHref = getMappedHref(item.href);
               if ("children" in item) {
@@ -335,10 +266,10 @@ export default function Header() {
                       type="button"
                       onClick={() => setMobileServicesOpen((v) => !v)}
                       aria-expanded={mobileServicesOpen}
-                      className={`flex min-h-12 w-full cursor-pointer items-center justify-between px-3 py-3 text-base font-semibold transition-colors duration-200 active:bg-accent-soft ${
+                      className={`flex min-h-12 w-full cursor-pointer items-center justify-between px-3 py-3 text-base font-medium transition-colors duration-200 hover:text-electric active:bg-silver ${
                         mobileServicesOpen || isActive(item.href)
-                          ? "text-accent"
-                          : "text-fg"
+                          ? "text-electric"
+                          : "text-midnight"
                       }`}
                     >
                       {item.label}
@@ -357,7 +288,7 @@ export default function Header() {
                       }`}
                     >
                       <ul
-                        className={`ml-2 flex max-h-[50vh] flex-col overflow-y-auto overflow-x-hidden border-l border-edge py-1 ${
+                        className={`ml-2 flex max-h-[50vh] flex-col overflow-y-auto overflow-x-hidden border-l border-midnight/10 py-1 ${
                           mobileServicesOpen ? "visible" : "invisible"
                         }`}
                       >
@@ -368,10 +299,10 @@ export default function Header() {
                               <Link
                                 href={service.href}
                                 aria-current={current ? "page" : undefined}
-                                className={`-ml-px block min-h-10 border-l-2 px-4 py-2.5 text-sm transition-colors duration-200 hover:bg-accent-soft hover:text-accent focus-visible:bg-accent-soft active:bg-accent-soft active:text-accent ${
+                                className={`-ml-px block min-h-10 border-l-2 px-4 py-2.5 text-sm transition-colors duration-200 hover:bg-silver hover:text-electric focus-visible:bg-silver active:bg-silver ${
                                   current
-                                    ? "border-accent bg-accent-soft text-accent"
-                                    : "border-transparent text-fg-muted"
+                                    ? "border-electric bg-silver text-electric"
+                                    : "border-transparent text-midnight/70"
                                 }`}
                               >
                                 {service.title}
@@ -389,8 +320,8 @@ export default function Header() {
                   <Link
                     href={mappedHref}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`block min-h-12 px-3 py-3 text-base font-semibold transition-colors duration-200 hover:text-accent active:bg-accent-soft ${
-                      isActive(item.href) ? "text-accent" : "text-fg"
+                    className={`block min-h-12 px-3 py-3 text-base font-medium transition-colors duration-200 hover:text-electric active:bg-silver ${
+                      isActive(item.href) ? "text-electric" : "text-midnight"
                     }`}
                   >
                     {item.label}
@@ -399,7 +330,7 @@ export default function Header() {
               );
             })}
           </ul>
-          <Link href="/meeting" className="btn btn--primary mt-8 w-full shadow-md">
+          <Link href="/meeting" className={`${buttonClass} mt-8 w-full`}>
             Book a meeting
           </Link>
         </nav>

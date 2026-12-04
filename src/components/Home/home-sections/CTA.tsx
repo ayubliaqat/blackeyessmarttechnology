@@ -1,281 +1,109 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, Sparkles } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const HEADING = "Ready to enhance your security?";
-
-/* ==========================================================================
-   Contact CTA
-   ========================================================================== */
+/* ---------- Contact CTA ---------- */
 
 export default function ContactCTA() {
-  const rootRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const section = rootRef.current;
-      if (!section) return;
-
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const once = (trigger: string, start = "top 85%") => ({
-          trigger,
-          start,
-          once: true,
-        });
-
-        gsap.from(".cta-card", {
-          y: 30,
-          opacity: 0,
-          scale: 0.98,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: once(".cta-card"),
-        });
-
-        gsap.from(".cta-word", {
-          yPercent: 110,
-          opacity: 0,
-          rotateX: -25,
-          duration: 0.9,
-          ease: "power4.out",
-          stagger: 0.07,
-          scrollTrigger: once(".cta-card", "top 75%"),
-        });
-
-        gsap.from(".cta-p, .cta-actions, .cta-badge", {
-          y: 16,
-          opacity: 0,
-          duration: 0.8,
-          delay: 0.15,
-          ease: "power3.out",
-          stagger: 0.1,
-          scrollTrigger: once(".cta-card", "top 75%"),
-        });
-
-        gsap.to(".cta-orb", {
-          yPercent: 25,
-          xPercent: -8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1,
-          },
-        });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: rootRef },
-  );
-
   return (
     <section
-      ref={rootRef}
       id="contact-cta"
-      aria-label="Contact us"
-      className="section cta-sec relative overflow-x-clip"
+      aria-labelledby="contact-cta-heading"
+      className="relative w-full overflow-x-clip bg-bg pt-8 pb-14 md:pt-10 md:pb-20 lg:pt-12 lg:pb-24"
     >
-      <style>{`
-        .cta-sec {
-          --cta-h2: #1ce8f0;
-        }
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="relative mx-auto max-w-5xl">
+          {/* Solid electric circular shapes along the corners */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-5 top-8 z-0 size-24 rounded-full bg-electric"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-5 right-8 z-0 size-28 rounded-full bg-electric"
+          />
 
-        html.light .cta-sec {
-          --cta-h2: #07505a;
-        }
-
-        .section.cta-sec {
-          padding-top: 1.25rem;
-          padding-bottom: 2rem;
-        }
-
-        @media (min-width: 640px) {
-          .section.cta-sec {
-            padding-top: 1.5rem;
-            padding-bottom: 2.5rem;
-          }
-        }
-
-        @media (min-width: 1024px) {
-          .section.cta-sec {
-            padding-top: 2rem;
-            padding-bottom: 3rem;
-          }
-        }
-
-        @keyframes cta-beam {
-          to { transform: rotate(360deg); }
-        }
-
-        .cta-card {
-          position: relative;
-          overflow: hidden;
-          padding: 1px;
-          border-radius: 0 28px 0 28px;
-          background: var(--edge);
-          isolation: isolate;
-          will-change: transform, box-shadow;
-          transition:
-            transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
-            box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .cta-card::before {
-          content: "";
-          position: absolute;
-          inset: -60%;
-          z-index: 0;
-          background: conic-gradient(
-            from 0deg at 50% 50%,
-            transparent 0deg,
-            transparent 280deg,
-            var(--accent) 360deg
-          );
-          opacity: 0.6;
-          animation: cta-beam 8s linear infinite;
-        }
-
-        .cta-card-inner {
-          position: relative;
-          z-index: 1;
-          height: 100%;
-          border-radius: inherit;
-          background: var(--bg);
-          transition: background-color 400ms ease;
-        }
-
-        .cta-badge {
-          background: var(--accent-soft);
-          border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--edge));
-          transition: border-color 300ms ease;
-        }
-
-        .cta-secondary {
-          background: var(--bg);
-          color: var(--fg-muted);
-          border: 1px solid var(--edge);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-          transition:
-            color 300ms cubic-bezier(0.16, 1, 0.3, 1),
-            background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
-            border-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
-            transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-            box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .cta-actions a svg {
-          transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @media (hover: hover) {
-          .cta-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px -16px color-mix(in srgb, var(--accent) 28%, transparent);
-          }
-
-          .cta-card:hover .cta-card-inner {
-            background: var(--bg-alt);
-          }
-
-          .cta-secondary:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-            background: var(--accent-soft);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 20%, transparent);
-          }
-
-          .cta-secondary:hover svg,
-          .cta-actions a:first-child:hover svg {
-            transform: translateX(3px);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .cta-card::before {
-            animation: none !important;
-          }
-          .cta-card,
-          .cta-secondary,
-          .cta-actions a svg {
-            transition-duration: 0.01ms !important;
-          }
-        }
-      `}</style>
-
-      {/* Ambient background glow */}
-      <div
-        aria-hidden="true"
-        className="cta-orb pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[360px] rounded-full opacity-35 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="container-x relative">
-        {/* Constrained card width to max-w-4xl and centered */}
-        <div className="cta-card mx-auto max-w-4xl">
-          <div className="cta-card-inner px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-11">
-            <div className="section-head section-head--center relative mx-auto max-w-xl">
-              {/* Trust Badge */}
-              <div className="cta-badge mb-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-medium text-accent">
-                <ShieldCheck className="size-3.5" aria-hidden="true" />
-                <span>Expert Security Consultation</span>
+          {/* Main neumorphic split container */}
+          <div className="relative z-10 grid overflow-hidden rounded-tl-[36px] rounded-br-[36px] border border-midnight/10 bg-softwhite shadow-[14px_14px_34px_rgba(6,28,60,0.12),-10px_-10px_28px_rgba(255,255,255,0.9)] lg:grid-cols-12">
+            {/* Left Half: Masked Electric / Deep Cyan Gradient Stage */}
+            <div
+              style={{
+                maskImage:
+                  "radial-gradient(circle at 88% 18%, transparent 0 42px, #000 43px), radial-gradient(circle at 14% 88%, transparent 0 54px, #000 55px)",
+                WebkitMaskImage:
+                  "radial-gradient(circle at 88% 18%, transparent 0 42px, #000 43px), radial-gradient(circle at 14% 88%, transparent 0 54px, #000 55px)",
+              }}
+              className="relative flex flex-col justify-between bg-gradient-to-br from-electric via-deepcyan to-midnight p-7 text-softwhite sm:p-9 lg:col-span-5 lg:p-10"
+            >
+              {/* Solid electric accent badge */}
+              <div className="inline-flex w-fit items-center gap-2 rounded-pill bg-electric px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-softwhite shadow-[0_8px_20px_-6px_rgba(6,28,60,0.45)]">
+                <span className="size-1.5 rounded-full bg-orange" />
+                <ShieldCheck className="size-4" aria-hidden="true" />
+                <span>Consultation</span>
               </div>
 
+              <div className="my-7">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-softwhite/75">
+                  TAILORED ARCHITECTURE
+                </p>
+                <p className="mt-2 font-display text-2xl font-semibold leading-tight text-softwhite sm:text-[1.7rem]">
+                  Precision systems built around your space.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-softwhite/85">
+                  Surveillance, smart access, networks, and site safety planned
+                  as one unified setup.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2.5 text-xs font-medium text-softwhite/90">
+                <Sparkles className="size-4 text-softwhite" aria-hidden="true" />
+                <span>On-site assessment &amp; clear system plan</span>
+              </div>
+            </div>
+
+            {/* Right Half: Tactile Neumorphic Cream / Soft-White Stage */}
+            <div className="relative flex flex-col justify-center bg-gradient-to-br from-softwhite via-bg to-softwhite p-7 sm:p-9 lg:col-span-7 lg:p-11">
               <h2
-                aria-label={HEADING}
-                className="t-h2 text-2xl font-semibold tracking-tight sm:text-3xl lg:text-[2.1rem]"
-                style={{ color: "var(--cta-h2)" }}
+                id="contact-cta-heading"
+                className="font-display text-[1.8rem] font-semibold leading-[1.15] tracking-[-0.02em] text-midnight sm:text-[2.2rem] lg:text-[2.45rem]"
               >
-                {HEADING.split(" ").map((word, index) => (
-                  <span
-                    key={word + index}
-                    aria-hidden="true"
-                    className="mr-[0.2em] inline-block overflow-hidden align-bottom"
-                  >
-                    <span className="cta-word inline-block">
-                      {word}
-                      {index === 1 ? (
-                        <span className="text-accent"> </span>
-                      ) : null}
-                    </span>
-                  </span>
-                ))}
+                Ready to enhance your{" "}
+                <span className="text-electric">security?</span>
               </h2>
 
-              <p className="cta-p mx-auto mt-2 max-w-[48ch] text-center text-[12px] leading-relaxed text-fg-muted">
+              <p className="mt-3.5 max-w-[48ch] text-[0.95rem] leading-relaxed text-fg-muted md:text-base">
                 Whether you&apos;re securing your property or upgrading your
                 space with smart technology, let&apos;s build a solution that
                 works flawlessly for you.
               </p>
-            </div>
 
-            <div className="cta-actions relative mt-6 flex flex-col items-center justify-center gap-2.5 sm:flex-row sm:gap-3">
-              <Link href="/contact-us" className="btn btn--primary px-5 py-2.5 text-xs">
-                <span>Request a consultation</span>
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </Link>
+              {/* Neumorphic pill recessed strip + signature CTA buttons */}
+              <div className="mt-7 flex flex-col items-stretch gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+                <Link
+                  href="/contact-us"
+                  className="group/cta relative inline-flex h-12 items-center justify-center gap-2.5 overflow-hidden rounded-pill bg-electric px-7 text-sm font-semibold text-softwhite shadow-[6px_6px_16px_rgba(15,75,115,0.28),-3px_-3px_10px_rgba(255,255,255,0.85)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-deepcyan hover:shadow-[8px_8px_22px_rgba(15,75,115,0.38)] active:translate-y-0"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-softwhite/30 to-transparent transition-transform duration-700 ease-out group-hover/cta:translate-x-full"
+                  />
+                  <span className="relative z-10">Request a consultation</span>
+                  <ArrowUpRight
+                    className="relative z-10 size-4 transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
 
-              <Link
-                href="/meeting"
-                className="cta-secondary inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[12px] font-medium tracking-wide"
-              >
-                <span>Book a meeting</span>
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
+                <Link
+                  href="/meeting"
+                  className="group/sec inline-flex h-12 items-center justify-center gap-2 rounded-pill border border-midnight/10 bg-bg px-6 text-sm font-semibold text-midnight shadow-[5px_5px_12px_rgba(6,28,60,0.08),-5px_-5px_12px_rgba(255,255,255,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:border-electric/45 hover:text-deepcyan active:translate-y-0"
+                >
+                  <span>Book a meeting</span>
+                  <ArrowRight
+                    className="size-4 transition-transform duration-300 group-hover/sec:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

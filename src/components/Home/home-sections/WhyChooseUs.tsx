@@ -1,350 +1,170 @@
 "use client";
 
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { ShieldCheck, Cpu, Headphones, Wrench } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ShieldCheck,
+  Cpu,
+  Wrench,
+  Headphones,
+  Layers,
+  CheckCircle2,
+} from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-// Every card has exactly three points so all four cards stay equal
-const FEATURES = [
-  {
-    icon: ShieldCheck,
-    title: "Enterprise-Grade Security",
-    points: [
-      "Protects your property, data and privacy",
-      "Built for uncompromising reliability",
-      "Security designed in from the start",
-    ],
-  },
-  {
-    icon: Cpu,
-    title: "Smart Integration",
-    points: [
-      "CCTV, access control and automation together",
-      "One unified interface to manage it all",
-      "Systems that work seamlessly as one",
-    ],
-  },
-  {
-    icon: Wrench,
-    title: "End-to-End Execution",
-    points: [
-      "Professional site surveys",
-      "Structured cabling done properly",
-      "Expert installation and configuration",
-    ],
-  },
-  {
-    icon: Headphones,
-    title: "24/7 Dedicated Support",
-    points: [
-      "Local technical team always on call",
-      "Help available around the clock",
-      "Systems that keep running smoothly",
-    ],
-  },
+const POINTS = [
+  { icon: ShieldCheck, label: "Enterprise-grade protection" },
+  { icon: Cpu, label: "Unified smart integration" },
+  { icon: Wrench, label: "Clean end-to-end setup" },
+  { icon: Headphones, label: "24/7 engineering support" },
+  { icon: Layers, label: "Tailored to your space" },
+  { icon: CheckCircle2, label: "Built for long-term uptime" },
 ];
 
-const HEADING = "Why choose BlackEyes";
-
-/* ==========================================================================
-   Why choose us section
-   ========================================================================== */
-
 export default function WhyChooseUs() {
-  const rootRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const once = (trigger: string, start = "top 85%") => ({
-          trigger,
-          start,
-          once: true,
-        });
-
-        gsap.from(".why-word", {
-          yPercent: 110,
-          opacity: 0,
-          rotateX: -25,
-          duration: 0.9,
-          ease: "power4.out",
-          stagger: 0.07,
-          scrollTrigger: once(".why-head"),
-        });
-
-        gsap.from(".why-head-p", {
-          y: 18,
-          opacity: 0,
-          duration: 0.8,
-          delay: 0.2,
-          ease: "power3.out",
-          scrollTrigger: once(".why-head"),
-        });
-
-        gsap.from(".why-card-wrapper", {
-          y: 28,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.1,
-          scrollTrigger: once(".why-grid", "top 82%"),
-        });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: rootRef },
-  );
+  const [imgError, setImgError] = useState(false);
 
   return (
     <section
-      ref={rootRef}
       id="why-choose-us"
-      aria-label="Why Choose Us"
-      className="section why-sec relative overflow-x-clip"
+      aria-labelledby="why-choose-us-heading"
+      className="relative w-full overflow-x-clip bg-bg py-14 md:py-20 lg:py-24"
     >
-      <style>{`
-        @keyframes why-beam {
-          to { transform: rotate(360deg); }
-        }
-
-        /* ----------------------------------------------------------
-           Heading color (dark = electric, light = deep cyan)
-           Used by the h2 and the card headings
-        ---------------------------------------------------------- */
-
-        .why-sec {
-          --why-h2: #1ce8f0;
-        }
-
-        .light .why-sec {
-          --why-h2: #07505a;
-        }
-
-        /* ----------------------------------------------------------
-           Compact top spacing
-        ---------------------------------------------------------- */
-
-        .section.why-sec {
-          padding-top: 0.75rem;
-          padding-bottom: 2.5rem;
-        }
-
-        @media (min-width: 640px) {
-          .section.why-sec {
-            padding-top: 1rem;
-            padding-bottom: 3rem;
-          }
-        }
-
-        @media (min-width: 1024px) {
-          .section.why-sec {
-            padding-top: 1.5rem;
-            padding-bottom: 3.5rem;
-          }
-        }
-
-        .why-sec .why-head {
-          margin-top: 0;
-          margin-bottom: 2rem;
-        }
-
-        @media (min-width: 768px) {
-          .why-sec .why-head {
-            margin-bottom: 2.25rem;
-          }
-        }
-
-        @media (min-width: 1024px) {
-          .why-sec .why-head {
-            margin-bottom: 2.5rem;
-          }
-        }
-
-        .why-sec .why-head h2 {
-          margin-top: 0;
-        }
-
-        /* ----------------------------------------------------------
-           Cards
-        ---------------------------------------------------------- */
-
-        .why-card-wrapper {
-          position: relative;
-          overflow: hidden;
-          padding: 1px;
-          border-radius: 0 28px 0 28px;
-          background: var(--edge);
-          isolation: isolate;
-          transition:
-            transform 400ms cubic-bezier(.16, 1, .3, 1),
-            box-shadow 400ms ease;
-        }
-
-        .why-card-wrapper::before {
-          content: "";
-          position: absolute;
-          inset: -50%;
-          z-index: 0;
-          background: conic-gradient(
-            from 0deg at 50% 50%,
-            transparent 0deg,
-            transparent 300deg,
-            var(--accent) 360deg
-          );
-          opacity: .7;
-          animation: why-beam 6s linear infinite;
-        }
-
-        .why-card-inner {
-          position: relative;
-          z-index: 1;
-          height: 100%;
-          border-radius: inherit;
-          background: var(--bg);
-          transition: background-color 400ms ease;
-        }
-
-        .why-icon {
-          background: var(--accent-soft);
-          border-color: var(--edge);
-          color: var(--accent);
-          box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 12%, transparent);
-          transition:
-            transform 400ms cubic-bezier(.16, 1, .3, 1),
-            border-color 350ms ease,
-            box-shadow 350ms ease;
-        }
-
-        .why-rule {
-          display: block;
-          width: 40px;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, var(--accent), transparent);
-          opacity: 0.8;
-          transition: width 400ms cubic-bezier(.16, 1, .3, 1);
-        }
-
-        .why-dot {
-          flex-shrink: 0;
-          margin-top: 0.62em;
-          width: 5px;
-          height: 5px;
-          border-radius: 9999px;
-          background: var(--accent);
-          box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
-        }
-
-        @media (hover: hover) {
-          .why-card-wrapper:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px -18px color-mix(in srgb, var(--accent) 35%, transparent);
-          }
-
-          .why-card-wrapper:hover .why-card-inner {
-            background: var(--bg-alt);
-          }
-
-          .why-card-wrapper:hover .why-rule {
-            width: 64px;
-          }
-
-          .why-card-wrapper:hover .why-icon {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .why-card-wrapper::before {
-            animation: none;
-          }
-
-          .why-card-wrapper,
-          .why-card-inner,
-          .why-icon {
-            transition-duration: .01ms !important;
-          }
-        }
-      `}</style>
-
-      {/* Ambient theme-aware glow */}
+      {/* Corner accent shapes */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-0 size-[460px] rounded-full opacity-50 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in srgb, var(--accent) 13%, transparent) 0%, transparent 68%)",
-        }}
+        className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-electric/10 blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-deepcyan/10 blur-2xl"
       />
 
-      <div className="container-x relative">
-        {/* Section heading */}
-        <div className="section-head section-head--center why-head mb-8 lg:mb-10">
-          <h2
-            aria-label={HEADING}
-            className="t-h2 text-3xl font-semibold leading-tight sm:text-4xl lg:text-[2.65rem]"
-            style={{ color: "var(--why-h2)" }}
-          >
-            {HEADING.split(" ").map((word, index) => (
-              <span
-                key={word + index}
-                aria-hidden="true"
-                className="mr-[0.2em] inline-block overflow-hidden align-bottom"
-              >
-                <span className="why-word inline-block">{word}</span>
-              </span>
-            ))}
-          </h2>
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left: Circular visual frame with corner design accents */}
+          <div className="relative flex items-center justify-center lg:col-span-6">
+            {/* Decorative corner shapes */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-3 -top-3 h-72 w-72 rounded-full bg-electric/15 sm:h-96 sm:w-96"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-3 -right-3 h-72 w-72 rounded-full border-2 border-deepcyan/20 bg-softwhite/75 sm:h-96 sm:w-96"
+            />
 
-          <p className="why-head-p mt-2.5 max-w-[54ch] text-center text-[14px] leading-relaxed text-fg-muted">
-            Built on technical precision, uncompromising reliability, and
-            full-spectrum accountability.
-          </p>
-        </div>
-
-        {/* Features grid */}
-        <div className="why-grid grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {FEATURES.map(({ icon: Icon, title, points }) => (
-            <div key={title} className="why-card-wrapper">
-              <div className="why-card-inner flex h-full flex-col items-center p-6 sm:p-7">
-                {/* Icon centred */}
-                <div className="why-icon mb-4 flex size-10 items-center justify-center rounded-full border sm:size-11">
-                  <Icon className="size-[18px]" aria-hidden="true" />
+            {/* Circular image frame */}
+            <div className="relative z-10 aspect-square w-full max-w-[340px] overflow-hidden rounded-full border-4 border-softwhite bg-gradient-to-br from-midnight via-deepcyan to-midnight shadow-[0_24px_60px_-20px_rgba(6,28,60,0.4)] sm:max-w-[430px]">
+              {!imgError ? (
+                <img
+                  src="/images/Modern_Smart_Security.png"
+                  alt="Smart security surveillance and protection by BlackEyes"
+                  onError={() => setImgError(true)}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-8 text-center text-softwhite">
+                  <div className="flex size-16 items-center justify-center rounded-2xl border border-electric/35 bg-electric/15 text-electric">
+                    <ShieldCheck className="size-8" strokeWidth={1.8} />
+                  </div>
+                  <p className="font-display text-lg font-semibold">
+                    BlackEyes Security
+                  </p>
+                  <p className="max-w-[22ch] text-xs text-softwhite/70">
+                    Place your image at{" "}
+                    <code className="text-electric">
+                      public/images/wModern_Smart_Security.png
+                    </code>
+                  </p>
                 </div>
+              )}
 
-                {/* Heading: balanced h3 size */}
-                <h3
-                  className="mb-3 flex items-center justify-center text-center font-display text-[1rem] font-semibold leading-snug tracking-tight sm:text-[1.0625rem] lg:min-h-[3rem]"
-                  style={{ color: "var(--why-h2)" }}
-                >
-                  {title}
-                </h3>
-
-                {/* Fine divider between heading and points */}
-                <span className="why-rule mb-4" aria-hidden="true" />
-
-                {/* Three equal bullet points at 12px */}
-                <ul className="w-full space-y-2.5 text-left">
-                  {points.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-2.5 text-[12px] leading-[1.6] text-fg-muted"
-                    >
-                      <span className="why-dot" aria-hidden="true" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {/* Subtle vignette + minimal pill tag */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/55 via-transparent to-transparent"
+              />
+              <span className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-pill border border-white/20 bg-midnight/85 px-3.5 py-1 text-[11px] font-medium tracking-wider text-softwhite backdrop-blur-sm">
+                24/7 Protection
+              </span>
             </div>
-          ))}
+          </div>
+
+          {/* Right: Heading, short description, short bullets & CTA */}
+          <div className="flex flex-col items-start lg:col-span-6">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-deepcyan">
+              Why Choose BlackEyes
+            </span>
+
+            <h2
+              id="why-choose-us-heading"
+              className="mt-2.5 font-display text-[1.85rem] font-semibold leading-[1.15] tracking-[-0.02em] text-midnight sm:text-[2.25rem] lg:text-[2.6rem]"
+            >
+              Smart Security and{" "}
+              <span className="relative inline-block text-electric">
+                Reliable Systems
+                <svg
+                  viewBox="0 0 220 12"
+                  fill="none"
+                  className="mt-1 h-2.5 w-full text-electric"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 8 C55 2, 165 2, 218 8"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>{" "}
+              in One Place
+            </h2>
+
+            <p className="mt-4 max-w-lg text-[0.95rem] leading-relaxed text-fg-muted md:text-base">
+              Surveillance, access control, smart automation, and dependable
+              support—engineered together without the guesswork.
+            </p>
+
+            {/* Short, scannable bullets */}
+            <ul className="mt-6 grid w-full max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
+              {POINTS.map(({ icon: Icon, label }) => (
+                <li
+                  key={label}
+                  className="group flex items-center gap-3 text-[0.925rem] font-medium text-midnight"
+                >
+                  <span
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full border border-electric/25 bg-electric/10 text-deepcyan transition-colors duration-300 group-hover:bg-electric group-hover:text-softwhite"
+                    aria-hidden="true"
+                  >
+                    <Icon className="size-4" strokeWidth={2} />
+                  </span>
+                  <span className="leading-snug text-fg-muted transition-colors group-hover:text-midnight">
+                    {label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Electric CTA button with hover effects */}
+            <div className="mt-7">
+              <Link
+                href="/services"
+                className="group/cta relative inline-flex h-12 items-center justify-center gap-2.5 overflow-hidden rounded-pill bg-electric px-7 text-sm font-semibold text-softwhite shadow-[0_10px_26px_-8px_rgba(16,149,192,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-deepcyan hover:shadow-[0_16px_32px_-8px_rgba(15,75,115,0.65)] active:translate-y-0"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-softwhite/30 to-transparent transition-transform duration-700 ease-out group-hover/cta:translate-x-full"
+                />
+                <span className="relative z-10">Explore Solutions</span>
+                <ArrowRight
+                  className="relative z-10 size-4 transition-transform duration-300 group-hover/cta:translate-x-1.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

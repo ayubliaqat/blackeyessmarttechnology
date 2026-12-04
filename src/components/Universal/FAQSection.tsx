@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
-import { useSiteIsDark } from "@/lib/useSiteTheme";
+import { ArrowRight, ChevronDown } from "lucide-react";
 
 /* ───────── Types ───────── */
 
@@ -56,87 +55,6 @@ export const DEFAULT_FAQS: FaqItem[] = [
   },
 ];
 
-/* ───────── Theme (BlackEyes palette) ───────── */
-
-const dark = {
-  acc: "#1CE8F0",
-  titleHex: "#F0F0F0",
-  bodyHex: "#AAB6C0",
-  halo: "rgba(28,232,240,0.10)",
-  bar: "bg-[#1CE8F0]",
-  eyebrowLine: "bg-[#1CE8F0]",
-  item: "border border-[#1CE8F0]/15 bg-white/[0.04] backdrop-blur-xl hover:border-[#1CE8F0]/40",
-  itemOpen:
-    "border border-[#1CE8F0] shadow-[0_12px_44px_-14px_rgba(28,232,240,0.45)]",
-  qClosed: "text-[#F0F0F0]",
-  qOpen: "bg-[#1CE8F0] text-[#000810]",
-  chevClosed: "bg-[#1CE8F0]/15 text-[#1CE8F0]",
-  chevOpen: "bg-[#000810]/15 text-[#000810]",
-  answer: "bg-[#1CE8F0]/[0.05]",
-  btn: "bg-[#1CE8F0] text-[#000810] shadow-[0_0_34px_-6px_rgba(28,232,240,0.75)] hover:shadow-[0_0_48px_-4px_rgba(28,232,240,0.95)]",
-  focus: "focus-visible:ring-2 focus-visible:ring-[#1CE8F0]/60",
-};
-
-type Theme = typeof dark;
-
-const light: Theme = {
-  acc: "#07505A",
-  titleHex: "#000810",
-  bodyHex: "#4B5B66",
-  halo: "rgba(28,232,240,0.14)",
-  bar: "bg-[#07505A]",
-  eyebrowLine: "bg-[#07505A]",
-  item: "border border-[#07505A]/15 bg-white/80 backdrop-blur-xl hover:border-[#07505A]/40",
-  itemOpen:
-    "border border-[#07505A] shadow-[0_12px_40px_-14px_rgba(7,80,90,0.45)]",
-  qClosed: "text-[#000810]",
-  qOpen: "bg-[#07505A] text-[#F0F0F0]",
-  chevClosed: "bg-[#07505A]/10 text-[#07505A]",
-  chevOpen: "bg-[#F0F0F0]/20 text-[#F0F0F0]",
-  answer: "bg-[#07505A]/[0.05]",
-  btn: "bg-[#07505A] text-[#F0F0F0] shadow-[0_12px_32px_-10px_rgba(7,80,90,0.7)] hover:bg-[#0A6370] hover:shadow-[0_16px_40px_-10px_rgba(7,80,90,0.85)]",
-  focus: "focus-visible:ring-2 focus-visible:ring-[#07505A]/60",
-};
-
-/* ───────── Motion ───────── */
-
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-};
-const item: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-};
-
-function Icon({
-  d,
-  className = "h-5 w-5",
-}: {
-  d: string;
-  className?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d={d} />
-    </svg>
-  );
-}
-
-const ICON = {
-  chevron: "M6 9l6 6 6-6",
-  arrow: "M5 12h14M13 6l6 6-6 6",
-};
-
 /* ───────── Component ───────── */
 
 export default function FaqSection({
@@ -151,13 +69,9 @@ export default function FaqSection({
   withSchema = false,
   id = "faq",
 }: Props) {
-  const isDark = useSiteIsDark();
-  const t = isDark ? dark : light;
-  const reduce = useReducedMotion();
-  const initial = reduce ? false : "hidden";
   const uid = useId();
   const [open, setOpen] = useState<number[]>(
-    defaultOpen === null ? [] : [defaultOpen]
+    defaultOpen === null ? [] : [defaultOpen],
   );
 
   function toggle(i: number) {
@@ -180,97 +94,78 @@ export default function FaqSection({
     : null;
 
   return (
-   <section
-  id={id}
-  aria-labelledby={`${uid}-heading`}
-  className="relative isolate pt-4 pb-14 sm:pt-8 sm:pb-[4.5rem] lg:pt-10 lg:pb-[5.5rem]"
->
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-clip"
-      >
-        <div
-          className="absolute left-0 top-1/4 h-[26rem] w-[26rem] -translate-x-1/3 rounded-full blur-3xl"
-          style={{ background: t.halo }}
-        />
-      </div>
-
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id={id}
+      aria-labelledby={`${uid}-heading`}
+      className="relative w-full overflow-x-clip bg-bg pt-4 pb-14 md:pt-6 md:pb-20 lg:pt-8 lg:pb-24"
+    >
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-          {/* Left: sticky heading + text */}
-          <motion.div
-            variants={container}
-            initial={initial}
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            className={`lg:sticky lg:self-start ${stickyTop}`}
-          >
-            <motion.p
-              variants={item}
-              style={{ color: t.bodyHex }}
-              className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em]"
-            >
-              <span className={`h-px w-8 ${t.eyebrowLine}`} />
-              {eyebrow}
-            </motion.p>
-
-            <motion.h2
-              variants={item}
-              id={`${uid}-heading`}
-              style={{ color: t.acc }}
-              className="text-[length:var(--fs-h2,clamp(1.75rem,3.5vw,2.5rem))] font-semibold leading-tight tracking-tight"
-            >
-              {title}
-            </motion.h2>
-
-            <motion.span
-              variants={item}
+          {/* Left: sticky heading + text directly on warm cream */}
+          <div className={`relative lg:sticky lg:self-start ${stickyTop}`}>
+            {/* Solid electric circular accent with drop shadow */}
+            <div
               aria-hidden="true"
-              className={`mt-4 block h-1 w-12 rounded-full ${t.bar}`}
+              className="pointer-events-none absolute -left-5 -top-3 z-0 size-16 rounded-full bg-electric shadow-[0_14px_30px_-6px_rgba(16,149,192,0.55)]"
             />
 
-            <motion.p
-              variants={item}
-              style={{ color: t.bodyHex }}
-              className="mt-5 max-w-md text-sm leading-relaxed sm:text-base"
-            >
-              {description}
-            </motion.p>
+            <div className="relative z-10">
+              <div className="mb-3.5 inline-flex items-center gap-2 rounded-pill border border-electric/25 bg-softwhite px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-deepcyan shadow-[0_6px_16px_-6px_rgba(6,28,60,0.12)]">
+                <span className="size-1.5 rounded-full bg-orange" />
+                <span>{eyebrow}</span>
+              </div>
 
-            {cta && (
-              <motion.div variants={item} className="mt-7">
-                <Link
-                  href={cta.href}
-                  className={`group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold transition duration-300 hover:-translate-y-0.5 active:translate-y-0 sm:w-auto ${t.btn}`}
-                >
-                  {cta.label}
-                  <Icon
-                    d={ICON.arrow}
-                    className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </Link>
-              </motion.div>
-            )}
-          </motion.div>
+              <h2
+                id={`${uid}-heading`}
+                className="font-display text-[1.85rem] font-semibold leading-[1.15] tracking-[-0.02em] text-midnight drop-shadow-[0_2px_10px_rgba(6,28,60,0.06)] sm:text-[2.25rem] lg:text-[2.5rem]"
+              >
+                {title}
+              </h2>
+
+              <span
+                aria-hidden="true"
+                className="mt-4 block h-[3px] w-12 rounded-full bg-gradient-to-r from-electric to-deepcyan shadow-[0_4px_12px_rgba(16,149,192,0.45)]"
+              />
+
+              <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-fg-muted sm:text-base">
+                {description}
+              </p>
+
+              {cta && (
+                <div className="mt-7">
+                  <Link
+                    href={cta.href}
+                    className="group/cta relative inline-flex h-11 w-full items-center justify-center gap-2.5 overflow-hidden rounded-pill bg-electric px-6 text-sm font-semibold text-softwhite shadow-[0_14px_30px_-6px_rgba(16,149,192,0.65),0_6px_14px_-4px_rgba(6,28,60,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-deepcyan hover:shadow-[0_20px_38px_-6px_rgba(16,149,192,0.78),0_10px_20px_-6px_rgba(6,28,60,0.3)] active:translate-y-0 sm:w-auto"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-softwhite/30 to-transparent transition-transform duration-700 ease-out group-hover/cta:translate-x-full"
+                    />
+                    <span className="relative z-10">{cta.label}</span>
+                    <ArrowRight
+                      className="relative z-10 size-4 transition-transform duration-300 group-hover/cta:translate-x-1.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              )}
+            </div>
+          </div>
 
           {/* Right: accordion */}
-          <motion.ul
-            variants={container}
-            initial={initial}
-            whileInView="show"
-            viewport={{ once: true, amount: 0.1 }}
-            className="flex flex-col gap-3"
-          >
+          <ul className="flex flex-col gap-4">
             {items.map((f, i) => {
               const isOpen = open.includes(i);
               const btnId = `${uid}-q-${i}`;
               const panelId = `${uid}-a-${i}`;
+
               return (
-                <motion.li
+                <li
                   key={f.q}
-                  variants={item}
-                  className={`overflow-hidden rounded-2xl transition-all duration-300 ${t.item} ${
-                    isOpen ? t.itemOpen : ""
+                  className={`overflow-hidden rounded-tl-[28px] rounded-br-[28px] border transition-all duration-300 ${
+                    isOpen
+                      ? "border-electric bg-softwhite shadow-[0_24px_52px_-18px_rgba(16,149,192,0.45),0_12px_26px_-14px_rgba(6,28,60,0.25)]"
+                      : "border-midnight/10 bg-softwhite shadow-[0_14px_32px_-20px_rgba(6,28,60,0.18),0_4px_12px_-6px_rgba(6,28,60,0.08)] hover:-translate-y-0.5 hover:border-electric/45 hover:shadow-[0_20px_42px_-18px_rgba(16,149,192,0.28),0_8px_18px_-10px_rgba(6,28,60,0.14)]"
                   }`}
                 >
                   <h3 className="m-0 text-base">
@@ -280,21 +175,25 @@ export default function FaqSection({
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => toggle(i)}
-                      className={`flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-semibold outline-none transition-colors duration-300 sm:px-6 sm:py-[1.125rem] sm:text-base ${t.focus} ${
-                        isOpen ? t.qOpen : t.qClosed
+                      className={`flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-semibold outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-electric/60 sm:px-6 sm:py-[1.125rem] sm:text-base ${
+                        isOpen
+                          ? "bg-electric text-softwhite shadow-[0_10px_24px_-8px_rgba(16,149,192,0.55)]"
+                          : "text-midnight hover:text-deepcyan"
                       }`}
                     >
                       <span>{f.q}</span>
                       <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition duration-300 ${
-                          isOpen ? t.chevOpen : t.chevClosed
+                        className={`flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                          isOpen
+                            ? "bg-softwhite/20 text-softwhite shadow-inner"
+                            : "bg-electric/12 text-deepcyan shadow-[0_4px_10px_-4px_rgba(16,149,192,0.3)]"
                         }`}
                       >
-                        <Icon
-                          d={ICON.chevron}
-                          className={`h-4 w-4 transition-transform duration-300 ${
+                        <ChevronDown
+                          className={`size-4 transition-transform duration-300 ${
                             isOpen ? "rotate-180" : ""
                           }`}
+                          aria-hidden="true"
                         />
                       </span>
                     </button>
@@ -312,18 +211,15 @@ export default function FaqSection({
                     }`}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <p
-                        style={{ color: t.bodyHex }}
-                        className={`px-5 py-4 text-sm leading-relaxed sm:px-6 sm:py-5 sm:text-[15px] ${t.answer}`}
-                      >
+                      <p className="bg-bg/80 px-5 py-4 text-sm leading-relaxed text-fg-muted shadow-[inset_0_8px_16px_-12px_rgba(6,28,60,0.16)] sm:px-6 sm:py-5 sm:text-[15px]">
                         {f.a}
                       </p>
                     </div>
                   </div>
-                </motion.li>
+                </li>
               );
             })}
-          </motion.ul>
+          </ul>
         </div>
       </div>
 

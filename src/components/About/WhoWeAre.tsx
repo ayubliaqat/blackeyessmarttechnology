@@ -9,8 +9,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /* ==========================================================================
    About page, section 1: Who we are
-   Flow: editorial split (text left, animated "eye" right), then a row of
-   three pillars underneath. Same tokens, type scale and spacing as the rest.
+   Flow: editorial split (text left, animated "eye" right).
    ========================================================================== */
 
 const HEADING = "Who we are";
@@ -260,6 +259,7 @@ export default function WhoWeAre() {
     >
       <style>{`
         .who-sec {
+          --who-accent: var(--accent, #049fe7);
           --who-h2: #1ce8f0;
           --who-accent-text: #1ce8f0;
         }
@@ -336,7 +336,7 @@ export default function WhoWeAre() {
         className="who-orb pointer-events-none absolute -left-40 top-10 size-[460px] rounded-full opacity-50 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, color-mix(in srgb, var(--accent) 13%, transparent) 0%, transparent 68%)",
+            "radial-gradient(circle, color-mix(in srgb, var(--who-accent) 13%, transparent) 0%, transparent 68%)",
         }}
       />
 
@@ -386,10 +386,10 @@ export default function WhoWeAre() {
             <div className="who-eye-float relative rounded-[0_32px_0_32px] border border-edge bg-bg/60 p-6 shadow-2xl backdrop-blur-md">
               <div
                 aria-hidden="true"
-                className="eye-glow-ring pointer-events-none absolute inset-[10%] rounded-full blur-3xl"
+                className="eye-glow eye-glow-ring pointer-events-none absolute inset-[10%] rounded-full blur-3xl"
                 style={{
                   background:
-                    "radial-gradient(circle, color-mix(in srgb, var(--accent) 35%, transparent) 0%, transparent 75%)",
+                    "radial-gradient(circle, color-mix(in srgb, var(--who-accent) 35%, transparent) 0%, transparent 75%)",
                 }}
               />
 
@@ -402,8 +402,8 @@ export default function WhoWeAre() {
               >
                 <defs>
                   <radialGradient id="whoIris" cx="50%" cy="50%" r="50%">
-                    <stop offset="30%" stopColor="var(--accent)" stopOpacity="0.05" />
-                    <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.55" />
+                    <stop offset="30%" stopColor="var(--who-accent)" stopOpacity="0.05" />
+                    <stop offset="100%" stopColor="var(--who-accent)" stopOpacity="0.55" />
                   </radialGradient>
                   <linearGradient
                     id="whoSweep"
@@ -413,8 +413,8 @@ export default function WhoWeAre() {
                     x2="348"
                     y2="200"
                   >
-                    <stop offset="0%" stopColor="var(--accent)" stopOpacity="0" />
-                    <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.32" />
+                    <stop offset="0%" stopColor="var(--who-accent)" stopOpacity="0" />
+                    <stop offset="100%" stopColor="var(--who-accent)" stopOpacity="0.32" />
                   </linearGradient>
                   <filter id="whoBlur" x="-50%" y="-50%" width="200%" height="200%">
                     <feGaussianBlur stdDeviation="5" />
@@ -422,7 +422,7 @@ export default function WhoWeAre() {
                 </defs>
 
                 {/* Viewfinder tech frame corners */}
-                <g stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" opacity="0.8">
+                <g stroke="var(--who-accent)" strokeWidth="2" strokeLinecap="round" opacity="0.8">
                   <path className="eye-draw" d="M24 64 V24 H64" />
                   <path className="eye-draw" d="M336 24 H376 V64" />
                   <path className="eye-draw" d="M376 336 V376 H336" />
@@ -430,7 +430,7 @@ export default function WhoWeAre() {
                 </g>
 
                 {/* Center Targeting Crosshairs */}
-                <g stroke="var(--accent)" strokeWidth="1" strokeOpacity="0.25">
+                <g stroke="var(--who-accent)" strokeWidth="1" strokeOpacity="0.25">
                   <line x1="200" y1="24" x2="200" y2="70" strokeDasharray="3 3" />
                   <line x1="200" y1="330" x2="200" y2="376" strokeDasharray="3 3" />
                   <line x1="24" y1="200" x2="70" y2="200" strokeDasharray="3 3" />
@@ -438,16 +438,15 @@ export default function WhoWeAre() {
                 </g>
 
                 {/* REC active status dot */}
-                <circle className="eye-rec" cx="44" cy="44" r="4.5" fill="#ef6464" />
+                <circle className="eye-rec" cx="44" cy="44" r="4.5" fill="#E86E0A" />
 
                 {/* Enhanced Command HUD labels */}
                 <g
                   className="eye-hud"
-                  fill="var(--accent)"
+                  fill="var(--who-accent)"
                   fontSize="10.5"
                   fontWeight="600"
                   letterSpacing="2.5"
-                  opacity="0.85"
                   style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
                 >
                   <text x="56" y="48">REC ● LIVE</text>
@@ -462,7 +461,7 @@ export default function WhoWeAre() {
                     cx="200"
                     cy="200"
                     r="180"
-                    stroke="var(--accent)"
+                    stroke="var(--who-accent)"
                     strokeOpacity="0.35"
                     strokeDasharray="4 12"
                     strokeWidth="1.2"
@@ -470,7 +469,7 @@ export default function WhoWeAre() {
                 </g>
 
                 {/* Precision tick ring */}
-                <g className="eye-ticks" stroke="var(--accent)">
+                <g className="eye-ticks" stroke="var(--who-accent)">
                   {TICKS.map((t, i) => (
                     <line
                       key={i}
@@ -490,13 +489,13 @@ export default function WhoWeAre() {
                   cx="200"
                   cy="200"
                   r="146"
-                  stroke="var(--accent)"
+                  stroke="var(--who-accent)"
                   strokeOpacity="0.5"
                   strokeWidth="1.5"
                 />
 
                 {/* Active radar scanning beam arc */}
-                <g className="eye-scan" stroke="var(--accent)" strokeLinecap="round">
+                <g className="eye-scan" stroke="var(--who-accent)" strokeLinecap="round">
                   <path
                     d="M200 200 L324.6 117.8 A146 146 0 0 1 324.6 282.2 Z"
                     fill="url(#whoSweep)"
@@ -522,11 +521,11 @@ export default function WhoWeAre() {
                   cy="200"
                   r="98"
                   fill="url(#whoIris)"
-                  stroke="var(--accent)"
+                  stroke="var(--who-accent)"
                   strokeOpacity="0.75"
                   strokeWidth="1.8"
                 />
-                <g className="eye-fibers" stroke="var(--accent)">
+                <g className="eye-fibers" stroke="var(--who-accent)">
                   {FIBERS.map((f, i) => (
                     <line
                       key={i}
@@ -544,7 +543,7 @@ export default function WhoWeAre() {
                   cx="200"
                   cy="200"
                   r="56"
-                  stroke="var(--accent)"
+                  stroke="var(--who-accent)"
                   strokeOpacity="0.65"
                   strokeWidth="1.2"
                 />
@@ -556,27 +555,26 @@ export default function WhoWeAre() {
                       cx="200"
                       cy="200"
                       r="42"
-                      fill="#02060a"
-                      stroke="var(--accent)"
+                      fill="#061C3C"
+                      stroke="#E86E0A"
                       strokeWidth="2"
                     />
                     <circle
                       cx="200"
                       cy="200"
                       r="28"
-                      fill="var(--accent)"
-                      fillOpacity="0.12"
+                      fill="var(--who-accent)"
+                      fillOpacity="0.14"
                     />
                     {/* Glossy lens reflection flares */}
-                    <circle cx="185" cy="184" r="7.5" fill="#ffffff" fillOpacity="0.9" />
-                    <circle cx="214" cy="215" r="3.5" fill="#ffffff" fillOpacity="0.55" />
+                    <circle cx="185" cy="184" r="7.5" fill="#FFFFFF" fillOpacity="0.9" />
+                    <circle cx="214" cy="215" r="3.5" fill="#FFFFFF" fillOpacity="0.55" />
                   </g>
                 </g>
               </svg>
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );

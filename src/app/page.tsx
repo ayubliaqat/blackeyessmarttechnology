@@ -1,5 +1,5 @@
 import CallToAction from "@/components/Universal/CallToAction";
-import Hero from "@/components/Home/hero/Hero";
+import Hero from "@/components/Home/home-sections/Hero";
 import BookConsultation from "@/components/Home/home-sections/BookConsultation";
 import Process from "@/components/Home/home-sections/OurProcess";
 import Services from "@/components/Home/home-sections/Services";

@@ -1,15 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+/* ==========================================================================
+   Testimonials
+   ========================================================================== */
 
-// Placeholder client names for Lahore. Replace with real clients (and their
-// permission) before going live.
 const TESTIMONIALS = [
   {
     quote:
@@ -69,20 +66,20 @@ const TESTIMONIALS = [
   },
 ];
 
-const HEADING = "Built on trust, backed by experience";
-
 /* ==========================================================================
-   Testimonials
-   Same tokens, type scale and spacing as the other sections.
+   Testimonials section
    ========================================================================== */
 
 export default function Testimonials() {
-  const rootRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  const [edge, setEdge] = useState({ atStart: true, atEnd: false });
+  const [edge, setEdge] = useState({
+    atStart: true,
+    atEnd: false,
+  });
 
   /* ---------- Carousel position ---------- */
+
   const update = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -99,20 +96,14 @@ export default function Testimonials() {
     const track = trackRef.current;
     if (!track) return;
 
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    };
-
     update();
-    track.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
 
     return () => {
-      cancelAnimationFrame(frame);
-      track.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      track.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, [update]);
 
@@ -123,242 +114,42 @@ export default function Testimonials() {
     const card = track.querySelector<HTMLElement>("[data-card]");
     if (!card) return;
 
+    const gap = window.innerWidth >= 1024 ? 24 : 20;
     track.scrollBy({
-      left: direction * (card.offsetWidth + 24),
+      left: direction * (card.offsetWidth + gap),
       behavior: "smooth",
     });
   };
 
-  /* ---------- Entrance ---------- */
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const once = (trigger: string, start = "top 85%") => ({
-          trigger,
-          start,
-          once: true,
-        });
-
-        gsap.from(".tst-word", {
-          yPercent: 110,
-          opacity: 0,
-          rotateX: -25,
-          duration: 0.9,
-          ease: "power4.out",
-          stagger: 0.07,
-          scrollTrigger: once(".tst-head"),
-        });
-
-        gsap.from(".tst-head-p", {
-          y: 18,
-          opacity: 0,
-          duration: 0.8,
-          delay: 0.2,
-          ease: "power3.out",
-          scrollTrigger: once(".tst-head"),
-        });
-
-        gsap.from(".tst-card", {
-          y: 34,
-          opacity: 0,
-          duration: 0.85,
-          ease: "power3.out",
-          stagger: 0.12,
-          scrollTrigger: once(".tst-track", "top 85%"),
-        });
-
-        gsap.to(".tst-orb", {
-          yPercent: 35,
-          xPercent: 6,
-          ease: "none",
-          scrollTrigger: {
-            trigger: rootRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1,
-          },
-        });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: rootRef },
-  );
-
   return (
     <section
-      ref={rootRef}
       id="testimonials"
-      aria-label="Client testimonials"
-      className="section tst-sec relative overflow-x-clip"
+      aria-labelledby="testimonials-heading"
+      className="relative w-full overflow-x-clip bg-bg pt-8 pb-14 md:pt-10 md:pb-20 lg:pt-12 lg:pb-24"
     >
-      <style>{`
-        /* ----------------------------------------------------------
-           Heading color (dark = electric, light = deep cyan)
-        ---------------------------------------------------------- */
-
-        .tst-sec {
-          --tst-h2: #1ce8f0;
-        }
-
-        html.light .tst-sec {
-          --tst-h2: #07505a;
-        }
-
-        /* ----------------------------------------------------------
-           Compact spacing (matches the other sections)
-        ---------------------------------------------------------- */
-
-        .section.tst-sec {
-          padding-top: 1.5rem;
-          padding-bottom: 2.5rem;
-        }
-
-        @media (min-width: 640px) {
-          .section.tst-sec {
-            padding-top: 2rem;
-            padding-bottom: 3rem;
-          }
-        }
-
-        @media (min-width: 1024px) {
-          .section.tst-sec {
-            padding-top: 2.5rem;
-            padding-bottom: 3.5rem;
-          }
-        }
-
-        .tst-sec .tst-head,
-        .tst-sec .tst-head h2 {
-          margin-top: 0;
-        }
-
-        /* ----------------------------------------------------------
-           Cards (same shape as the Why choose us cards, no glow)
-        ---------------------------------------------------------- */
-
-        .tst-track {
-          scrollbar-width: none;
-          -ms-overflow-style: none;
-          overscroll-behavior-x: contain;
-        }
-
-        .tst-track::-webkit-scrollbar {
-          display: none;
-        }
-
-        .tst-sec {
-          --n-dark: rgba(0, 0, 0, .55);
-          --n-light: rgba(255, 255, 255, .045);
-        }
-
-        html.light .tst-sec {
-          --n-dark: rgba(30, 45, 70, .16);
-          --n-light: rgba(255, 255, 255, 1);
-        }
-
-        /* Raised (neumorphic) card: same surface as the page, soft dual shadow */
-        .tst-card {
-          background: var(--bg);
-          box-shadow:
-            10px 10px 24px var(--n-dark),
-            -8px -8px 20px var(--n-light);
-          transition: transform 400ms cubic-bezier(.16, 1, .3, 1);
-        }
-
-        @media (hover: hover) {
-          .tst-card:hover {
-            transform: translateY(-3px);
-          }
-        }
-
-        .tst-icon {
-          background: var(--bg);
-          color: var(--accent);
-          box-shadow:
-            4px 4px 10px var(--n-dark),
-            -4px -4px 9px var(--n-light);
-        }
-
-        /* ----------------------------------------------------------
-           Arrows
-        ---------------------------------------------------------- */
-
-        .tst-arrow {
-          background: var(--bg);
-          color: var(--fg-muted);
-          box-shadow:
-            5px 5px 12px var(--n-dark),
-            -4px -4px 10px var(--n-light);
-          transition:
-            color 300ms ease,
-            box-shadow 300ms ease,
-            opacity 300ms ease;
-        }
-
-        .tst-arrow:not(:disabled):active {
-          box-shadow:
-            inset 3px 3px 7px var(--n-dark),
-            inset -3px -3px 7px var(--n-light);
-        }
-
-        @media (hover: hover) {
-          .tst-arrow:not(:disabled):hover {
-            color: var(--accent);
-          }
-        }
-
-        .tst-arrow:disabled {
-          opacity: .35;
-          cursor: not-allowed;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .tst-card,
-          .tst-arrow {
-            transition-duration: .01ms !important;
-          }
-        }
-      `}</style>
-
-      {/* Ambient theme-aware glow (same treatment as Services) */}
-      <div
-        aria-hidden="true"
-        className="tst-orb pointer-events-none absolute -right-40 top-0 size-[460px] rounded-full opacity-50 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in srgb, var(--accent) 13%, transparent) 0%, transparent 68%)",
-        }}
-      />
-
-      <div className="container-x relative">
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Section heading */}
-        <div className="section-head section-head--center tst-head">
+        <div className="mx-auto mb-8 flex max-w-[640px] flex-col items-center gap-2.5 text-center lg:mb-12">
+          <span className="inline-flex items-center gap-2 rounded-pill border border-electric/25 bg-electric/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-deepcyan">
+            <span className="size-1.5 rounded-full bg-orange" />
+            Testimonials
+          </span>
+
           <h2
-            aria-label={HEADING}
-            className="t-h2 font-semibold"
-            style={{ color: "var(--tst-h2)" }}
+            id="testimonials-heading"
+            className="font-display text-[1.8rem] font-semibold leading-[1.15] tracking-[-0.02em] text-midnight sm:text-[2.25rem] lg:text-[2.6rem]"
           >
-            {HEADING.split(" ").map((word, index) => (
-              <span
-                key={word + index}
-                aria-hidden="true"
-                className="mr-[0.2em] inline-block overflow-hidden align-bottom"
-              >
-                <span className="tst-word inline-block">{word}</span>
-              </span>
-            ))}
+            Built on trust, backed by{" "}
+            <span className="text-electric">experience</span>
           </h2>
 
-          <p className="tst-head-p t-body max-w-[54ch] text-center">
+          <p className="max-w-[54ch] text-[0.95rem] leading-relaxed text-fg-muted md:text-base">
             The experiences behind the technology. See what our clients value
             about working with BlackEyes.
           </p>
         </div>
 
-        {/* Cards + arrows */}
+        {/* Testimonial carousel */}
         <div className="relative">
           <div
             ref={trackRef}
@@ -370,49 +161,64 @@ export default function Testimonials() {
               if (event.key === "ArrowRight") scrollByCard(1);
               if (event.key === "ArrowLeft") scrollByCard(-1);
             }}
-            className="tst-track -mx-6 -my-8 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth scroll-px-6 px-6 py-8 outline-none"
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 py-2 outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5 lg:gap-6"
           >
             {TESTIMONIALS.map((item, index) => (
               <article
-                key={index}
+                key={item.name}
                 data-card
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${TESTIMONIALS.length}`}
-                className="tst-card relative flex min-h-[320px] w-[86%] shrink-0 snap-start flex-col rounded-card p-6 sm:w-[calc(50%-12px)] sm:min-h-[300px] sm:p-7 lg:w-[calc(33.333%-16px)]"
+                className="group relative flex min-h-[340px] w-[86%] shrink-0 snap-start flex-col gap-5 overflow-hidden rounded-tl-[36px] rounded-br-[36px] border border-midnight/10 bg-softwhite p-6 shadow-[0_14px_34px_-20px_rgba(6,28,60,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-electric/45 hover:shadow-[0_22px_44px_-18px_rgba(16,149,192,0.22)] sm:w-[calc(50%-10px)] sm:p-7 lg:w-[calc(33.333%-16px)]"
               >
-                <span className="tst-icon flex size-10 items-center justify-center rounded-full sm:size-11">
-                  <Quote size={18} strokeWidth={1.6} aria-hidden="true" />
+                {/* Top edge accent */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-deepcyan via-electric to-midnight opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+                />
+
+                {/* Quote icon */}
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-electric/25 bg-electric/12 text-electric transition-colors duration-300 group-hover:bg-electric group-hover:text-softwhite">
+                  <Quote size={18} strokeWidth={1.8} aria-hidden="true" />
                 </span>
 
-                <blockquote className="mt-6 text-[13px] leading-[1.8] text-fg-muted sm:text-sm">
-                  {item.quote}
+                {/* Testimonial */}
+                <blockquote className="flex-1 text-[0.9rem] leading-[1.75] text-fg-muted">
+                  &ldquo;{item.quote}&rdquo;
                 </blockquote>
 
-                {/* Name, small, below the quote */}
-                <div className="mt-auto pt-7">
-                  <h3
-                    className="font-display text-[11px] font-medium leading-tight"
-                    style={{ color: "var(--tst-h2)" }}
+                {/* Client information */}
+                <div className="flex items-center gap-3.5 border-t border-midnight/10 pt-5">
+                  <div
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-midnight text-xs font-semibold text-softwhite transition-colors duration-300 group-hover:bg-electric"
+                    aria-hidden="true"
                   >
-                    {item.name}
-                  </h3>
-                  <p className="mt-1 text-[10px] leading-tight text-fg-muted">
-                    {item.role}
-                  </p>
+                    {item.initials}
+                  </div>
+
+                  <div className="min-w-0">
+                    <h3 className="font-display text-sm font-semibold leading-snug text-midnight">
+                      {item.name}
+                    </h3>
+
+                    <p className="mt-0.5 text-xs leading-snug text-fg-muted">
+                      {item.role}
+                    </p>
+                  </div>
                 </div>
               </article>
             ))}
           </div>
 
-          {/* Desktop arrows: left and right of the cards */}
+          {/* Desktop navigation */}
           <button
             type="button"
             onClick={() => scrollByCard(-1)}
             disabled={edge.atStart}
             aria-label="Previous testimonial"
-            className="tst-arrow absolute -left-5 top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full lg:flex"
+            className="absolute -left-5 top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-midnight/10 bg-softwhite text-midnight shadow-md transition-all duration-300 hover:border-electric hover:bg-electric hover:text-softwhite disabled:pointer-events-none disabled:opacity-30 lg:flex"
           >
-            <ArrowLeft size={16} strokeWidth={1.7} aria-hidden="true" />
+            <ArrowLeft size={18} aria-hidden="true" />
           </button>
 
           <button
@@ -420,22 +226,22 @@ export default function Testimonials() {
             onClick={() => scrollByCard(1)}
             disabled={edge.atEnd}
             aria-label="Next testimonial"
-            className="tst-arrow absolute -right-5 top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full lg:flex"
+            className="absolute -right-5 top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-midnight/10 bg-softwhite text-midnight shadow-md transition-all duration-300 hover:border-electric hover:bg-electric hover:text-softwhite disabled:pointer-events-none disabled:opacity-30 lg:flex"
           >
-            <ArrowRight size={16} strokeWidth={1.7} aria-hidden="true" />
+            <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Phone / tablet arrows: below the cards */}
+        {/* Mobile and tablet navigation */}
         <div className="mt-6 flex items-center justify-center gap-3 lg:hidden">
           <button
             type="button"
             onClick={() => scrollByCard(-1)}
             disabled={edge.atStart}
             aria-label="Previous testimonial"
-            className="tst-arrow flex size-11 items-center justify-center rounded-full"
+            className="flex size-11 items-center justify-center rounded-full border border-midnight/10 bg-softwhite text-midnight shadow-sm transition-all duration-300 hover:border-electric hover:bg-electric hover:text-softwhite disabled:pointer-events-none disabled:opacity-30"
           >
-            <ArrowLeft size={16} strokeWidth={1.7} aria-hidden="true" />
+            <ArrowLeft size={18} aria-hidden="true" />
           </button>
 
           <button
@@ -443,9 +249,9 @@ export default function Testimonials() {
             onClick={() => scrollByCard(1)}
             disabled={edge.atEnd}
             aria-label="Next testimonial"
-            className="tst-arrow flex size-11 items-center justify-center rounded-full"
+            className="flex size-11 items-center justify-center rounded-full border border-midnight/10 bg-softwhite text-midnight shadow-sm transition-all duration-300 hover:border-electric hover:bg-electric hover:text-softwhite disabled:pointer-events-none disabled:opacity-30"
           >
-            <ArrowRight size={16} strokeWidth={1.7} aria-hidden="true" />
+            <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
       </div>
