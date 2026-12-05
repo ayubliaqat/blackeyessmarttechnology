@@ -1,172 +1,166 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import type { FormEvent } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
 
 const SERVICES = [
-  { value: "cctv", label: "CCTV Camera Installation", image: "/images/services/cctv.jpg" },
-  { value: "access", label: "Access Control Systems", image: "/images/services/access-control.jpg" },
-  { value: "smart", label: "Smart Home Automation", image: "/images/services/smart-home.jpg" },
-  { value: "alarms", label: "Security Alarms & Detection", image: "/images/services/alarms.jpg" },
-  { value: "cabling", label: "Structured Cabling & Networking", image: "/images/services/networking.jpg" },
-  { value: "audio", label: "Public Address & Audio Systems", image: "/images/services/audio.jpg" },
-  { value: "commercial", label: "Commercial & Industrial Security", image: "/images/services/commercial.jpg" },
+  { value: "cctv", label: "CCTV Camera Installation" },
+  { value: "access", label: "Access Control Systems" },
+  { value: "smart", label: "Smart Home Automation" },
+  { value: "alarms", label: "Security Alarms & Detection" },
+  { value: "cabling", label: "Structured Cabling & Networking" },
+  { value: "audio", label: "Public Address & Audio Systems" },
+  { value: "commercial", label: "Commercial & Industrial Security" },
 ];
 
 const fieldBase =
-  "w-full rounded-tl-[14px] rounded-br-[14px] rounded-tr-[6px] rounded-bl-[6px] border border-[#061C3C]/20 bg-white px-4 py-2.5 text-[12px] text-[#061C3C] placeholder-[#061C3C]/45 shadow-[inset_2px_2px_5px_rgba(6,28,60,0.08)] outline-none focus:border-[#049fe7]";
+  "w-full rounded-tl-[14px] rounded-br-[14px] rounded-tr-[6px] rounded-bl-[6px] border border-[#061C3C]/20 bg-white px-4 py-3 text-base text-[#061C3C] placeholder-[#061C3C]/45 shadow-[inset_2px_2px_5px_rgba(6,28,60,0.08)] outline-none transition-colors focus:border-[#1095C0] sm:text-sm";
 
-const labelBase = "mb-1 block text-[11px] font-semibold text-[#061C3C]";
+const labelBase = "mb-1.5 block text-xs font-semibold text-[#061C3C]";
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
-  const [service, setService] = useState(SERVICES[0].value);
-  const activeService =
-    SERVICES.find((x) => x.value === service) ?? SERVICES[0];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // TODO: send the form data to your email / API here.
+    // const data = Object.fromEntries(new FormData(e.currentTarget));
+
     setSubmitted(true);
   };
 
   return (
-    <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-tl-[36px] rounded-br-[36px] border border-[#061C3C]/15 bg-white shadow-[10px_12px_28px_rgba(6,28,60,0.1),-8px_-8px_20px_rgba(255,255,255,0.95)]">
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: service image with wavy edge */}
-        <div className="relative min-h-[220px] overflow-hidden bg-[#049fe7] sm:min-h-[260px] lg:col-span-5 lg:min-h-full">
-          <Image
-            key={activeService.image}
-            src={activeService.image}
-            alt={activeService.label}
-            fill
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover"
-            priority
-          />
+    <div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-tl-[36px] rounded-br-[36px] border border-[#061C3C]/15 bg-white shadow-[10px_12px_28px_rgba(6,28,60,0.1),-8px_-8px_20px_rgba(255,255,255,0.95)]">
+      {/* Corner shapes (same as the service cards) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 110 110"
+        fill="none"
+        className="pointer-events-none absolute top-0 right-0 h-16 w-16 sm:h-20 sm:w-20"
+      >
+        <path d="M 38 0 L 110 0 L 110 72 Z" fill="#061C3C" />
+        <path d="M 66 0 L 110 0 L 110 44 Z" fill="#1095C0" />
+        <path d="M 90 0 L 110 0 L 110 20 Z" fill="#F97316" />
+      </svg>
 
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 400 24"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute -bottom-px left-0 h-6 w-full lg:hidden"
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 64 64"
+        fill="none"
+        className="pointer-events-none absolute bottom-0 left-0 h-10 w-10 sm:h-12 sm:w-12"
+      >
+        <path d="M 0 22 L 0 64 L 42 64 Z" fill="#061C3C" />
+        <path d="M 0 42 L 0 64 L 22 64 Z" fill="#1095C0" />
+      </svg>
+
+      <div className="relative z-10 px-6 pt-10 pb-12 text-[#061C3C] sm:px-10 sm:pt-12 sm:pb-14 lg:px-12">
+        {submitted ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex min-h-[320px] flex-col items-center justify-center text-center"
           >
-            <path
-              d="M0 12 C50 0 100 24 150 12 S250 0 300 12 S350 24 400 12 V24 H0 Z"
-              fill="#ffffff"
-            />
-          </svg>
-
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 40 400"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute -right-px top-0 hidden h-full w-10 lg:block"
-          >
-            <path
-              d="M40 0 H20 C6 33 34 67 20 100 C6 133 34 167 20 200 C6 233 34 267 20 300 C6 333 34 367 20 400 H40 Z"
-              fill="#ffffff"
-            />
-          </svg>
-        </div>
-
-        {/* Right: form */}
-        <div className="bg-white p-6 text-[#061C3C] sm:p-8 lg:col-span-7 lg:p-10">
-          {submitted ? (
-            <div className="flex h-full min-h-[280px] flex-col items-center justify-center py-8 text-center">
-              <div className="mb-3 flex size-12 items-center justify-center rounded-tl-2xl rounded-br-2xl bg-[#049fe7]/15 text-[#049fe7]">
-                <CheckCircle2 className="size-6" aria-hidden="true" />
-              </div>
-              <h4 className="font-display text-base font-semibold text-[#061C3C]">
-                Message Sent <span className="text-[#E86E0A]">Successfully</span>
-              </h4>
-              <p className="mt-1 max-w-[34ch] text-[12px] leading-relaxed text-[#061C3C]/75">
-                Thank you for reaching out. We will contact you soon.
-              </p>
+            <div className="mb-4 flex size-14 items-center justify-center rounded-tl-2xl rounded-br-2xl bg-[#1095C0]/15 text-[#1095C0]">
+              <CheckCircle2 className="size-7" aria-hidden />
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="contact-name" className={labelBase}>
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-name"
-                    required
-                    placeholder="Alex Morgan"
-                    className={fieldBase}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="contact-email" className={labelBase}>
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    id="contact-email"
-                    required
-                    placeholder="alex.morgan@example.com"
-                    className={fieldBase}
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="contact-phone" className={labelBase}>
-                    Phone Number
-                  </label>
-                  <input
-                    type="tel"
-                    id="contact-phone"
-                    placeholder="+92 300 0000000"
-                    className={fieldBase}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="contact-service" className={labelBase}>
-                    Service Interest
-                  </label>
-                  <select
-                    id="contact-service"
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                    className={`${fieldBase} cursor-pointer`}
-                  >
-                    {SERVICES.map((x) => (
-                      <option key={x.value} value={x.value}>
-                        {x.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
+            <h4 className="font-display text-lg font-semibold text-[#061C3C]">
+              Message Sent <span className="text-[#E86E0A]">Successfully</span>
+            </h4>
+            <p className="mt-2 max-w-[36ch] text-sm leading-relaxed text-[#061C3C]/75">
+              Thank you for reaching out. We will contact you soon.
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="contact-message" className={labelBase}>
-                  Project Details / Message
+                <label htmlFor="contact-name" className={labelBase}>
+                  Your Name
                 </label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  autoComplete="name"
                   required
-                  placeholder="Tell us about your property and security requirements..."
-                  className={`${fieldBase} resize-none rounded-tl-[16px] rounded-br-[16px]`}
+                  placeholder="Alex Morgan"
+                  className={fieldBase}
                 />
               </div>
+              <div>
+                <label htmlFor="contact-email" className={labelBase}>
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  autoComplete="email"
+                  required
+                  placeholder="alex.morgan@example.com"
+                  className={fieldBase}
+                />
+              </div>
+            </div>
 
-              <button
-                type="submit"
-                className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-tl-[18px] rounded-br-[18px] rounded-tr-[4px] rounded-bl-[4px] bg-[#E86E0A] px-5 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_8px_20px_-6px_rgba(232,110,10,0.55)]"
-              >
-                <span>Send Inquiry</span>
-                <Send className="size-3.5" aria-hidden="true" />
-              </button>
-            </form>
-          )}
-        </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="contact-phone" className={labelBase}>
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  id="contact-phone"
+                  name="phone"
+                  autoComplete="tel"
+                  placeholder="+92 300 0000000"
+                  className={fieldBase}
+                />
+              </div>
+              <div>
+                <label htmlFor="contact-service" className={labelBase}>
+                  Service Interest
+                </label>
+                <select
+                  id="contact-service"
+                  name="service"
+                  defaultValue={SERVICES[0].value}
+                  className={`${fieldBase} cursor-pointer`}
+                >
+                  {SERVICES.map((x) => (
+                    <option key={x.value} value={x.value}>
+                      {x.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="contact-message" className={labelBase}>
+                Project Details / Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={5}
+                required
+                placeholder="Tell us about your property and security requirements..."
+                className={`${fieldBase} resize-none rounded-tl-[16px] rounded-br-[16px]`}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-tl-[18px] rounded-br-[18px] rounded-tr-[4px] rounded-bl-[4px] bg-[#E86E0A] px-5 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_8px_20px_-6px_rgba(232,110,10,0.55)] transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <span>Send Inquiry</span>
+              <Send className="size-3.5" aria-hidden />
+            </button>
+          </form>
+        )}
       </div>
     </div>
   );
