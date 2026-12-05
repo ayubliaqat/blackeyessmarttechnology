@@ -16,10 +16,10 @@ export default function Home() {
     <Hero/>
     <TrustStrip/>
     <Services/>
+    <SolutionsBySpace/>
     <BookConsultation/>
     <WhyChooseUs/>
     <Process/>
-    <SolutionsBySpace/>
     <SystemOverview/>
     <Testimonials/>
     <CallToAction/>

@@ -193,7 +193,6 @@ export default function WhoWeAre() {
         if (canHover) {
           window.addEventListener("pointermove", onMove, { passive: true });
         } else {
-          // Touch screens: the pupil looks around on its own
           wander = gsap
             .timeline({ repeat: -1, defaults: { ease: "sine.inOut" } })
             .to(pupil, { x: -14, y: 6, duration: 1.6 })
@@ -203,7 +202,7 @@ export default function WhoWeAre() {
 
         /* ---------- The eye floats gently up and down ---------- */
         gsap.to(".who-eye-float", {
-          y: -14,
+          y: -10,
           duration: 3.2,
           repeat: -1,
           yoyo: true,
@@ -213,9 +212,9 @@ export default function WhoWeAre() {
         /* ---------- Gentle parallax on the eye and glow ---------- */
         gsap.fromTo(
           ".who-eye-wrap",
-          { yPercent: 5 },
+          { yPercent: 4 },
           {
-            yPercent: -5,
+            yPercent: -4,
             ease: "none",
             scrollTrigger: {
               trigger: section,
@@ -227,7 +226,7 @@ export default function WhoWeAre() {
         );
 
         gsap.to(".who-orb", {
-          yPercent: 30,
+          yPercent: 25,
           xPercent: 6,
           ease: "none",
           scrollTrigger: {
@@ -255,18 +254,14 @@ export default function WhoWeAre() {
       ref={sectionRef}
       id="who-we-are"
       aria-label="Who we are"
-      className="section who-sec relative overflow-x-clip"
+      className="section who-sec relative overflow-hidden bg-white text-[#061C3C]"
     >
       <style>{`
         .who-sec {
-          --who-accent: var(--accent, #049fe7);
-          --who-h2: #1ce8f0;
-          --who-accent-text: #1ce8f0;
-        }
-
-        .light .who-sec {
-          --who-h2: #07505a;
-          --who-accent-text: #07505a;
+          --who-blue: #049fe7;
+          --who-cyan: #1095C0;
+          --who-orange: #E86E0A;
+          --who-midnight: #061C3C;
         }
 
         .who-sec .who-head,
@@ -290,33 +285,28 @@ export default function WhoWeAre() {
           }
         }
 
-        /* Compact spacing, same rhythm as the other sections */
         .section.who-sec {
-          padding-top: 1.5rem;
-          padding-bottom: 2.5rem;
+          padding-top: 2.25rem;
+          padding-bottom: 2.75rem;
         }
 
         @media (min-width: 640px) {
           .section.who-sec {
-            padding-top: 2rem;
-            padding-bottom: 3rem;
+            padding-top: 2.5rem;
+            padding-bottom: 3.25rem;
           }
         }
 
         @media (min-width: 1024px) {
           .section.who-sec {
-            padding-top: 2.5rem;
-            padding-bottom: 3.5rem;
+            padding-top: 3rem;
+            padding-bottom: 3.75rem;
           }
         }
 
-        .who-accent {
-          color: var(--who-accent-text);
-        }
-
         @keyframes who-pulse-ring {
-          0%, 100% { opacity: .3; transform: scale(0.98); }
-          50% { opacity: .7; transform: scale(1.02); }
+          0%, 100% { opacity: 0.35; transform: scale(0.98); }
+          50% { opacity: 0.7; transform: scale(1.02); }
         }
 
         .eye-glow-ring {
@@ -330,49 +320,123 @@ export default function WhoWeAre() {
         }
       `}</style>
 
+      {/* Top-left corner shape: orange + electric blue arc & geometric corner */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 220 220"
+        fill="none"
+        className="pointer-events-none absolute -left-8 -top-8 h-36 w-36 sm:h-44 sm:w-44"
+      >
+        <path
+          d="M 0 0 L 170 0 C 110 16, 62 64, 46 124 L 0 170 Z"
+          fill="#E86E0A"
+          fillOpacity="0.12"
+        />
+        <path
+          d="M 18 118 A 100 100 0 0 1 118 18"
+          stroke="#E86E0A"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <circle cx="118" cy="18" r="5" fill="#E86E0A" />
+        <circle
+          cx="34"
+          cy="34"
+          r="14"
+          stroke="#049fe7"
+          strokeWidth="2"
+          strokeDasharray="4 4"
+        />
+      </svg>
+
+      {/* Bottom-right corner shape: electric blue + orange arc & geometric corner */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 220 220"
+        fill="none"
+        className="pointer-events-none absolute -bottom-8 -right-8 h-36 w-36 sm:h-44 sm:w-44"
+      >
+        <path
+          d="M 220 220 L 50 220 C 110 204, 158 156, 174 96 L 220 50 Z"
+          fill="#049fe7"
+          fillOpacity="0.12"
+        />
+        <path
+          d="M 202 102 A 100 100 0 0 1 102 202"
+          stroke="#049fe7"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <circle cx="102" cy="202" r="5" fill="#049fe7" />
+        <circle
+          cx="186"
+          cy="186"
+          r="14"
+          stroke="#E86E0A"
+          strokeWidth="2"
+          strokeDasharray="4 4"
+        />
+      </svg>
+
       {/* Ambient glow */}
       <div
         aria-hidden="true"
-        className="who-orb pointer-events-none absolute -left-40 top-10 size-[460px] rounded-full opacity-50 blur-3xl"
+        className="who-orb pointer-events-none absolute -left-32 top-8 size-[360px] rounded-full opacity-55 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, color-mix(in srgb, var(--who-accent) 13%, transparent) 0%, transparent 68%)",
+            "radial-gradient(circle, rgba(232, 110, 10, 0.14) 0%, rgba(4, 159, 231, 0.1) 55%, transparent 75%)",
         }}
       />
 
       <div className="container-x relative">
-        {/* ---------- Text left, enhanced visual viewport right ---------- */}
-        <div className="who-grid mx-auto grid max-w-[1040px] items-center gap-10 lg:grid-cols-[360px_1fr] lg:gap-16">
-          <div className="order-2 flex flex-col justify-center">
+        {/* ---------- Text left, compact visual viewport right ---------- */}
+        <div className="who-grid mx-auto grid max-w-[980px] items-center gap-8 lg:grid-cols-[1fr_320px] lg:gap-12">
+          <div className="order-2 flex flex-col justify-center lg:order-1">
+            <span className="mb-2.5 inline-flex w-fit items-center gap-2 rounded-full border border-[#049fe7]/35 bg-[#049fe7]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#061C3C]">
+              <span className="size-1.5 rounded-full bg-[#E86E0A]" />
+              About BlackEyes
+            </span>
+
             <h2
               aria-label={HEADING}
-              className="t-h2 font-semibold"
-              style={{ color: "var(--who-h2)", marginBottom: "1.25rem" }}
+              className="font-display text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[2.1rem] lg:text-[2.35rem]"
+              style={{ color: "#061C3C", marginBottom: "1rem" }}
             >
               {HEADING.split(" ").map((word, index) => (
                 <span
                   key={word + index}
                   aria-hidden="true"
-                  className="mr-[0.2em] inline-block overflow-hidden align-bottom"
+                  className="mr-[0.22em] inline-block overflow-hidden align-bottom"
                 >
-                  <span className="who-word inline-block">{word}</span>
+                  <span
+                    className={`who-word inline-block ${
+                      index === HEADING.split(" ").length - 1
+                        ? "text-[#E86E0A]"
+                        : "text-[#061C3C]"
+                    }`}
+                  >
+                    {word}
+                  </span>
                 </span>
               ))}
             </h2>
 
             <div
-              className="max-w-[56ch] text-[14px] leading-[1.8] text-fg-muted"
-              style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}
+              className="max-w-[54ch] text-[14px] leading-[1.75] text-[#061C3C]/80"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "1rem",
+              }}
             >
               <p className="who-p">
-                BlackEyes Smart Technology designs, installs and supports
-                CCTV, access control, networking, fire alarm, intercom, sound
-                and home automation.
+                BlackEyes Smart Technology designs, installs and supports CCTV,
+                access control, networking, fire alarm, intercom, sound and
+                home automation.
               </p>
               <p className="who-p">
-                Every system is planned to work together, with one
-                accountable team from the first site visit to long after
-                handover.
+                Every system is planned to work together, with one accountable
+                team from the first site visit to long after handover.
               </p>
               <p className="who-p">
                 From homes to offices and commercial buildings, we stay
@@ -381,15 +445,33 @@ export default function WhoWeAre() {
             </div>
           </div>
 
-          {/* Enhanced Animated Viewport Card */}
-          <div className="who-eye-wrap relative order-1 mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:mx-0 lg:max-w-none">
-            <div className="who-eye-float relative rounded-[0_32px_0_32px] border border-edge bg-bg/60 p-6 shadow-2xl backdrop-blur-md">
+          {/* Compact Animated Viewport Card */}
+          <div className="who-eye-wrap relative order-1 mx-auto w-full max-w-[260px] sm:max-w-[290px] lg:order-2 lg:mx-0 lg:max-w-[320px]">
+            {/* Corner shape accents around the card */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-2.5 -top-2.5 h-12 w-12 rounded-tl-[24px] border-l-[3px] border-t-[3px] border-[#E86E0A]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-2.5 -right-2.5 h-12 w-12 rounded-br-[24px] border-b-[3px] border-r-[3px] border-[#049fe7]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-1.5 -top-1.5 size-3.5 rounded-full border-2 border-[#049fe7] bg-white"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-1.5 -left-1.5 size-3.5 rounded-full border-2 border-[#E86E0A] bg-white"
+            />
+
+            <div className="who-eye-float relative rounded-tl-[24px] rounded-br-[24px] border border-[#049fe7]/25 bg-white p-4 shadow-[0_14px_34px_-12px_rgba(6,28,60,0.16)] sm:p-5">
               <div
                 aria-hidden="true"
-                className="eye-glow eye-glow-ring pointer-events-none absolute inset-[10%] rounded-full blur-3xl"
+                className="eye-glow eye-glow-ring pointer-events-none absolute inset-[12%] rounded-full blur-2xl"
                 style={{
                   background:
-                    "radial-gradient(circle, color-mix(in srgb, var(--who-accent) 35%, transparent) 0%, transparent 75%)",
+                    "radial-gradient(circle, rgba(4, 159, 231, 0.22) 0%, rgba(232, 110, 10, 0.1) 60%, transparent 80%)",
                 }}
               />
 
@@ -402,8 +484,9 @@ export default function WhoWeAre() {
               >
                 <defs>
                   <radialGradient id="whoIris" cx="50%" cy="50%" r="50%">
-                    <stop offset="30%" stopColor="var(--who-accent)" stopOpacity="0.05" />
-                    <stop offset="100%" stopColor="var(--who-accent)" stopOpacity="0.55" />
+                    <stop offset="28%" stopColor="#1095C0" stopOpacity="0.1" />
+                    <stop offset="75%" stopColor="#049fe7" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#049fe7" stopOpacity="0.52" />
                   </radialGradient>
                   <linearGradient
                     id="whoSweep"
@@ -413,16 +496,27 @@ export default function WhoWeAre() {
                     x2="348"
                     y2="200"
                   >
-                    <stop offset="0%" stopColor="var(--who-accent)" stopOpacity="0" />
-                    <stop offset="100%" stopColor="var(--who-accent)" stopOpacity="0.32" />
+                    <stop offset="0%" stopColor="#049fe7" stopOpacity="0" />
+                    <stop offset="100%" stopColor="#1095C0" stopOpacity="0.34" />
                   </linearGradient>
-                  <filter id="whoBlur" x="-50%" y="-50%" width="200%" height="200%">
+                  <filter
+                    id="whoBlur"
+                    x="-50%"
+                    y="-50%"
+                    width="200%"
+                    height="200%"
+                  >
                     <feGaussianBlur stdDeviation="5" />
                   </filter>
                 </defs>
 
                 {/* Viewfinder tech frame corners */}
-                <g stroke="var(--who-accent)" strokeWidth="2" strokeLinecap="round" opacity="0.8">
+                <g
+                  stroke="#049fe7"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  opacity="0.9"
+                >
                   <path className="eye-draw" d="M24 64 V24 H64" />
                   <path className="eye-draw" d="M336 24 H376 V64" />
                   <path className="eye-draw" d="M376 336 V376 H336" />
@@ -430,29 +524,73 @@ export default function WhoWeAre() {
                 </g>
 
                 {/* Center Targeting Crosshairs */}
-                <g stroke="var(--who-accent)" strokeWidth="1" strokeOpacity="0.25">
-                  <line x1="200" y1="24" x2="200" y2="70" strokeDasharray="3 3" />
-                  <line x1="200" y1="330" x2="200" y2="376" strokeDasharray="3 3" />
-                  <line x1="24" y1="200" x2="70" y2="200" strokeDasharray="3 3" />
-                  <line x1="330" y1="200" x2="376" y2="200" strokeDasharray="3 3" />
+                <g
+                  stroke="#1095C0"
+                  strokeWidth="1"
+                  strokeOpacity="0.35"
+                >
+                  <line
+                    x1="200"
+                    y1="24"
+                    x2="200"
+                    y2="70"
+                    strokeDasharray="3 3"
+                  />
+                  <line
+                    x1="200"
+                    y1="330"
+                    x2="200"
+                    y2="376"
+                    strokeDasharray="3 3"
+                  />
+                  <line
+                    x1="24"
+                    y1="200"
+                    x2="70"
+                    y2="200"
+                    strokeDasharray="3 3"
+                  />
+                  <line
+                    x1="330"
+                    y1="200"
+                    x2="376"
+                    y2="200"
+                    strokeDasharray="3 3"
+                  />
                 </g>
 
                 {/* REC active status dot */}
-                <circle className="eye-rec" cx="44" cy="44" r="4.5" fill="#E86E0A" />
+                <circle
+                  className="eye-rec"
+                  cx="44"
+                  cy="44"
+                  r="4.5"
+                  fill="#E86E0A"
+                />
 
                 {/* Enhanced Command HUD labels */}
                 <g
                   className="eye-hud"
-                  fill="var(--who-accent)"
                   fontSize="10.5"
                   fontWeight="600"
                   letterSpacing="2.5"
-                  style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
+                  style={{
+                    fontFamily:
+                      "ui-monospace, SFMono-Regular, Menlo, monospace",
+                  }}
                 >
-                  <text x="56" y="48">REC ● LIVE</text>
-                  <text x="376" y="48" textAnchor="end">SYS.01 // 4K</text>
-                  <text x="36" y="362">LAT: 31.52° N</text>
-                  <text x="376" y="362" textAnchor="end">ENCRYPTED</text>
+                  <text x="56" y="48" fill="#E86E0A">
+                    REC ● LIVE
+                  </text>
+                  <text x="376" y="48" textAnchor="end" fill="#061C3C">
+                    SYS.01 // 4K
+                  </text>
+                  <text x="36" y="362" fill="#1095C0">
+                    LAT: 31.52° N
+                  </text>
+                  <text x="376" y="362" textAnchor="end" fill="#049fe7">
+                    ENCRYPTED
+                  </text>
                 </g>
 
                 {/* Outer tech target ring */}
@@ -461,15 +599,15 @@ export default function WhoWeAre() {
                     cx="200"
                     cy="200"
                     r="180"
-                    stroke="var(--who-accent)"
-                    strokeOpacity="0.35"
+                    stroke="#049fe7"
+                    strokeOpacity="0.45"
                     strokeDasharray="4 12"
                     strokeWidth="1.2"
                   />
                 </g>
 
                 {/* Precision tick ring */}
-                <g className="eye-ticks" stroke="var(--who-accent)">
+                <g className="eye-ticks" stroke="#1095C0">
                   {TICKS.map((t, i) => (
                     <line
                       key={i}
@@ -477,7 +615,7 @@ export default function WhoWeAre() {
                       y1={t.y1}
                       x2={t.x2}
                       y2={t.y2}
-                      strokeOpacity={t.long ? 0.75 : 0.3}
+                      strokeOpacity={t.long ? 0.8 : 0.35}
                       strokeWidth={t.long ? 1.8 : 1}
                     />
                   ))}
@@ -489,13 +627,17 @@ export default function WhoWeAre() {
                   cx="200"
                   cy="200"
                   r="146"
-                  stroke="var(--who-accent)"
-                  strokeOpacity="0.5"
+                  stroke="#049fe7"
+                  strokeOpacity="0.6"
                   strokeWidth="1.5"
                 />
 
                 {/* Active radar scanning beam arc */}
-                <g className="eye-scan" stroke="var(--who-accent)" strokeLinecap="round">
+                <g
+                  className="eye-scan"
+                  stroke="#049fe7"
+                  strokeLinecap="round"
+                >
                   <path
                     d="M200 200 L324.6 117.8 A146 146 0 0 1 324.6 282.2 Z"
                     fill="url(#whoSweep)"
@@ -503,12 +645,14 @@ export default function WhoWeAre() {
                   />
                   <path
                     d="M324.6 117.8 A146 146 0 0 1 324.6 282.2"
+                    stroke="#1095C0"
                     strokeWidth="6"
-                    strokeOpacity="0.4"
+                    strokeOpacity="0.38"
                     filter="url(#whoBlur)"
                   />
                   <path
                     d="M324.6 117.8 A146 146 0 0 1 324.6 282.2"
+                    stroke="#049fe7"
                     strokeWidth="2.2"
                     strokeOpacity="0.95"
                   />
@@ -521,11 +665,11 @@ export default function WhoWeAre() {
                   cy="200"
                   r="98"
                   fill="url(#whoIris)"
-                  stroke="var(--who-accent)"
-                  strokeOpacity="0.75"
+                  stroke="#049fe7"
+                  strokeOpacity="0.8"
                   strokeWidth="1.8"
                 />
-                <g className="eye-fibers" stroke="var(--who-accent)">
+                <g className="eye-fibers" stroke="#1095C0">
                   {FIBERS.map((f, i) => (
                     <line
                       key={i}
@@ -533,7 +677,7 @@ export default function WhoWeAre() {
                       y1={f.y1}
                       x2={f.x2}
                       y2={f.y2}
-                      strokeOpacity="0.38"
+                      strokeOpacity="0.45"
                       strokeWidth="1.1"
                     />
                   ))}
@@ -543,8 +687,8 @@ export default function WhoWeAre() {
                   cx="200"
                   cy="200"
                   r="56"
-                  stroke="var(--who-accent)"
-                  strokeOpacity="0.65"
+                  stroke="#E86E0A"
+                  strokeOpacity="0.75"
                   strokeWidth="1.2"
                 />
 
@@ -563,12 +707,24 @@ export default function WhoWeAre() {
                       cx="200"
                       cy="200"
                       r="28"
-                      fill="var(--who-accent)"
-                      fillOpacity="0.14"
+                      fill="#049fe7"
+                      fillOpacity="0.22"
                     />
                     {/* Glossy lens reflection flares */}
-                    <circle cx="185" cy="184" r="7.5" fill="#FFFFFF" fillOpacity="0.9" />
-                    <circle cx="214" cy="215" r="3.5" fill="#FFFFFF" fillOpacity="0.55" />
+                    <circle
+                      cx="185"
+                      cy="184"
+                      r="7.5"
+                      fill="#FFFFFF"
+                      fillOpacity="0.92"
+                    />
+                    <circle
+                      cx="214"
+                      cy="215"
+                      r="3.5"
+                      fill="#FFFFFF"
+                      fillOpacity="0.6"
+                    />
                   </g>
                 </g>
               </svg>

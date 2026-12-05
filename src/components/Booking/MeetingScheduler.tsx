@@ -33,57 +33,57 @@ const SERVICES = [
 /* ───────── BlackEyes theme tokens ───────── */
 
 const dark = {
-  card: "border border-[#1CE8F0]/15 bg-white/[0.04] shadow-[0_8px_40px_-12px_rgba(28,232,240,0.14)] backdrop-blur-xl",
-  inner: "border border-[#1CE8F0]/10 bg-white/[0.03]",
-  heading: "text-[#F0F0F0]",
-  muted: "text-[#AAB6C0]",
-  accent: "text-[#1CE8F0]",
-  line: "bg-[#1CE8F0]/20",
-  divider: "border-[#1CE8F0]/15",
-  iconBox: "bg-[#1CE8F0]/15 text-[#1CE8F0]",
-  chip: "border border-[#1CE8F0]/20 bg-[#1CE8F0]/[0.06] text-[#AAB6C0]",
-  btn: "bg-[#1CE8F0] text-[#000810] shadow-[0_0_30px_-6px_rgba(28,232,240,0.7)] hover:shadow-[0_0_44px_-4px_rgba(28,232,240,0.95)]",
-  ghost: "border border-[#1CE8F0]/20 text-[#F0F0F0] hover:bg-[#1CE8F0]/10",
-  sel: "border-[#1CE8F0] bg-[#1CE8F0] text-[#000810] shadow-[0_0_24px_-6px_rgba(28,232,240,0.8)]",
-  dayOn: "bg-[#1CE8F0]/10 text-[#F0F0F0] hover:bg-[#1CE8F0]/25",
-  today: "ring-1 ring-[#1CE8F0]/60",
-  slot: "border-[#1CE8F0]/20 text-[#F0F0F0] hover:border-[#1CE8F0] hover:bg-[#1CE8F0]/10",
+  card: "border border-[#1095C0] bg-[#061C3C]",
+  inner: "border border-[#1095C0] bg-[#061C3C]",
+  heading: "text-white",
+  muted: "text-white/80",
+  accent: "text-[#049fe7]",
+  line: "bg-[#1095C0]",
+  divider: "border-[#1095C0]",
+  iconBox: "border border-[#049fe7] bg-[#049fe7] text-white",
+  chip: "border border-[#1095C0] bg-[#061C3C] text-white",
+  btn: "bg-[#E86E0A] text-white",
+  ghost: "border border-[#1095C0] bg-[#061C3C] text-white",
+  sel: "border-[#049fe7] bg-[#049fe7] text-white",
+  dayOn: "border border-[#1095C0] bg-[#061C3C] text-white",
+  today: "border border-[#E86E0A]",
+  slot: "border-[#1095C0] bg-[#061C3C] text-white",
   input:
-    "border border-[#1CE8F0]/15 bg-white/[0.04] text-[#F0F0F0] placeholder:text-[#AAB6C0]/60 focus:border-[#1CE8F0] focus:ring-[#1CE8F0]/30",
-  stepOn: "bg-[#1CE8F0] text-[#000810]",
-  stepOff: "border border-[#1CE8F0]/25 text-[#AAB6C0]",
+    "border border-[#1095C0] bg-[#061C3C] text-white placeholder:text-white/60 focus:border-[#049fe7] focus:ring-[#049fe7]",
+  stepOn: "bg-[#049fe7] text-white",
+  stepOff: "border border-[#1095C0] bg-[#061C3C] text-white",
 };
 
 const light: typeof dark = {
-  card: "border border-[#07505A]/15 bg-white/80 shadow-[0_8px_40px_-12px_rgba(0,8,24,0.16)] backdrop-blur-xl",
-  inner: "border border-[#07505A]/10 bg-[#07505A]/[0.04]",
-  heading: "text-[#000810]",
-  muted: "text-[#4B5B66]",
-  accent: "text-[#07505A]",
-  line: "bg-[#07505A]/20",
-  divider: "border-[#07505A]/15",
-  iconBox: "bg-[#07505A]/10 text-[#07505A]",
-  chip: "border border-[#07505A]/20 bg-[#07505A]/[0.05] text-[#4B5B66]",
-  btn: "bg-[#07505A] text-[#F0F0F0] shadow-[0_10px_30px_-10px_rgba(7,80,90,0.7)] hover:bg-[#0A6370] hover:shadow-[0_14px_36px_-10px_rgba(7,80,90,0.85)]",
-  ghost: "border border-[#07505A]/20 text-[#000810] hover:bg-[#07505A]/10",
-  sel: "border-[#07505A] bg-[#07505A] text-[#F0F0F0] shadow-[0_8px_24px_-8px_rgba(7,80,90,0.7)]",
-  dayOn: "bg-[#07505A]/10 text-[#000810] hover:bg-[#07505A]/20",
-  today: "ring-1 ring-[#07505A]/50",
-  slot: "border-[#07505A]/20 text-[#000810] hover:border-[#07505A] hover:bg-[#07505A]/10",
+  card: "border border-[#061C3C] bg-white",
+  inner: "border border-[#061C3C] bg-white",
+  heading: "text-[#061C3C]",
+  muted: "text-[#061C3C]",
+  accent: "text-[#049fe7]",
+  line: "bg-[#061C3C]",
+  divider: "border-[#061C3C]",
+  iconBox: "border border-[#049fe7] bg-[#049fe7] text-white",
+  chip: "border border-[#061C3C] bg-white text-[#061C3C]",
+  btn: "bg-[#E86E0A] text-white",
+  ghost: "border border-[#061C3C] bg-white text-[#061C3C]",
+  sel: "border-[#049fe7] bg-[#049fe7] text-white",
+  dayOn: "border border-[#049fe7] bg-white text-[#061C3C]",
+  today: "border-2 border-[#E86E0A]",
+  slot: "border border-[#061C3C] bg-white text-[#061C3C]",
   input:
-    "border border-[#07505A]/20 bg-white text-[#000810] placeholder:text-[#4B5B66]/70 focus:border-[#07505A] focus:ring-[#07505A]/25",
-  stepOn: "bg-[#07505A] text-[#F0F0F0]",
-  stepOff: "border border-[#07505A]/25 text-[#4B5B66]",
+    "border border-[#061C3C] bg-white text-[#061C3C] placeholder:text-[#061C3C]/60 focus:border-[#049fe7] focus:ring-[#049fe7]",
+  stepOn: "bg-[#049fe7] text-white",
+  stepOff: "border border-[#061C3C] bg-white text-[#061C3C]",
 };
 
 type Theme = typeof dark;
 
 const btn = (t: Theme) =>
-  `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-40 ${t.btn}`;
+  `inline-flex items-center justify-center gap-2 rounded-tl-[18px] rounded-br-[18px] rounded-tr-[4px] rounded-bl-[4px] px-6 py-3 text-[12px] font-semibold disabled:pointer-events-none disabled:opacity-40 ${t.btn}`;
 const ghost = (t: Theme) =>
-  `inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-medium transition ${t.ghost}`;
+  `inline-flex items-center justify-center rounded-tl-[16px] rounded-br-[16px] rounded-tr-[4px] rounded-bl-[4px] px-5 py-3 text-[12px] font-medium ${t.ghost}`;
 const field = (t: Theme) =>
-  `w-full rounded-2xl px-4 py-3 text-sm outline-none transition focus:ring-2 ${t.input}`;
+  `w-full rounded-tl-[14px] rounded-br-[14px] rounded-tr-[6px] rounded-bl-[6px] px-4 py-3 text-[12px] outline-none focus:ring-2 ${t.input}`;
 
 /* ───────── Theme detection (follows your toggle live) ───────── */
 
@@ -214,6 +214,44 @@ const ICON = {
     "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z",
 };
 
+function CornerAccents() {
+  return (
+    <>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 120 90"
+        fill="none"
+        className="pointer-events-none absolute -right-1 -top-1 h-16 w-24"
+      >
+        <path
+          d="M 24 0 L 120 0 L 120 70 Q 120 82 108 82 L 80 82 Q 70 82 62 72 L 16 14 Q 10 4 24 0 Z"
+          fill="#049fe7"
+        />
+        <path
+          d="M 64 0 L 120 0 L 120 40 Q 120 50 108 50 L 90 50 Q 82 50 76 43 L 54 10 Q 50 3 64 0 Z"
+          fill="#E86E0A"
+        />
+      </svg>
+
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 120 90"
+        fill="none"
+        className="pointer-events-none absolute -bottom-1 -left-1 h-16 w-24"
+      >
+        <path
+          d="M 0 20 L 0 90 L 96 90 Q 110 85 104 76 L 58 18 Q 50 8 40 8 L 12 8 Q 0 8 0 20 Z"
+          fill="#E86E0A"
+        />
+        <path
+          d="M 0 50 L 0 90 L 56 90 Q 68 86 64 78 L 34 40 Q 28 32 20 32 L 8 32 Q 0 32 0 50 Z"
+          fill="#1095C0"
+        />
+      </svg>
+    </>
+  );
+}
+
 /* ───────── Scheduler ───────── */
 
 function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
@@ -320,7 +358,9 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
     });
     return GROUPS.map((g) => ({
       label: g.label,
-      items: list.filter((s) => g.test(Number(hourFmt.format(new Date(s.start))))),
+      items: list.filter((s) =>
+        g.test(Number(hourFmt.format(new Date(s.start))))
+      ),
     })).filter((g) => g.items.length > 0);
   }, [slots, selectedDate, tz]);
 
@@ -379,21 +419,32 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
   }
 
   if (!tz) {
-    return <div className={`h-80 animate-pulse rounded-2xl ${t.inner}`} />;
+    return (
+      <div
+        className={`h-80 animate-pulse rounded-tl-[24px] rounded-br-[24px] ${t.inner}`}
+      />
+    );
   }
 
   return (
     <div>
       {/* Progress */}
-      <ol className="mb-6 flex items-center gap-2 text-xs" aria-label="Progress">
+      <ol
+        className="mb-6 flex items-center gap-2 text-[12px]"
+        aria-label="Progress"
+      >
         {STEPS.map((s, i) => (
           <li key={s.id} className="flex items-center gap-2">
             <span
-              className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold transition ${
+              className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold ${
                 i <= stepIndex ? t.stepOn : t.stepOff
               }`}
             >
-              {i < stepIndex ? <Icon d={ICON.check} className="h-3 w-3" /> : i + 1}
+              {i < stepIndex ? (
+                <Icon d={ICON.check} className="h-3 w-3" />
+              ) : (
+                i + 1
+              )}
             </span>
             <span
               className={`hidden sm:inline ${
@@ -409,13 +460,15 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
         ))}
       </ol>
 
-      <div key={step} className="be-fade">
+      <div key={step}>
         {step === "pick" && (
           <div className="grid gap-5 lg:grid-cols-2">
             {/* Calendar */}
-            <div className={`rounded-2xl p-4 sm:p-5 ${t.inner}`}>
+            <div
+              className={`rounded-tl-[24px] rounded-br-[24px] p-4 sm:p-5 ${t.inner}`}
+            >
               <div className="mb-4 flex items-center justify-between">
-                <h3 className={`font-semibold ${t.heading}`}>
+                <h3 className={`text-sm font-semibold ${t.heading}`}>
                   {month.toLocaleDateString("en-GB", {
                     month: "long",
                     year: "numeric",
@@ -446,7 +499,7 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
                 {WEEKDAYS.map((w) => (
                   <span
                     key={w}
-                    className={`pb-1 text-[10px] font-medium uppercase tracking-wide sm:text-[11px] ${t.muted}`}
+                    className="pb-1 text-[11px] font-semibold uppercase tracking-wide text-[#1095C0]"
                   >
                     {w}
                   </span>
@@ -467,12 +520,12 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
                         setSelectedDate(key);
                         setSelectedSlot("");
                       }}
-                      className={`aspect-square rounded-xl text-sm transition duration-200 ${
+                      className={`aspect-square rounded-xl text-[12px] ${
                         selected
                           ? `font-semibold ${t.sel}`
                           : available
                           ? `font-medium ${t.dayOn}`
-                          : `cursor-not-allowed opacity-30 ${t.muted}`
+                          : `cursor-not-allowed opacity-35 ${t.muted}`
                       } ${isToday && !selected ? t.today : ""} ${
                         loading ? "animate-pulse" : ""
                       }`}
@@ -484,25 +537,27 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
               </div>
 
               {error && (
-                <p className="mt-4 text-sm text-red-500" role="alert">
+                <p className="mt-4 text-[12px] font-medium text-[#E86E0A]" role="alert">
                   {error}
                 </p>
               )}
               {!loading && !error && Object.keys(slots).length === 0 && (
-                <p className={`mt-4 text-sm ${t.muted}`}>
+                <p className={`mt-4 text-[12px] ${t.muted}`}>
                   No availability this month. Try the next one.
                 </p>
               )}
 
-              <p className={`mt-4 flex items-center gap-2 text-xs ${t.muted}`}>
-                <Icon d={ICON.clock} className="h-3.5 w-3.5" />
+              <p className={`mt-4 flex items-center gap-2 text-[12px] ${t.muted}`}>
+                <Icon d={ICON.clock} className="h-3.5 w-3.5 text-[#E86E0A]" />
                 Times shown in {tz}
               </p>
             </div>
 
             {/* Times */}
-            <div className={`rounded-2xl p-4 sm:p-5 ${t.inner}`}>
-              <h3 className={`mb-4 font-semibold ${t.heading}`}>
+            <div
+              className={`rounded-tl-[24px] rounded-br-[24px] p-4 sm:p-5 ${t.inner}`}
+            >
+              <h3 className={`mb-4 text-sm font-semibold ${t.heading}`}>
                 {selectedDate
                   ? new Date(`${selectedDate}T12:00:00`).toLocaleDateString(
                       "en-GB",
@@ -512,7 +567,7 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
               </h3>
 
               {!selectedDate && (
-                <p className={`text-sm ${t.muted}`}>
+                <p className={`text-[12px] ${t.muted}`}>
                   Pick an available day to see open times.
                 </p>
               )}
@@ -520,9 +575,7 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
               <div className="space-y-5">
                 {grouped.map((g) => (
                   <div key={g.label}>
-                    <p
-                      className={`mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-widest ${t.muted}`}
-                    >
+                    <p className="mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-widest text-[#1095C0]">
                       {g.label}
                       <span className={`h-px flex-1 ${t.line}`} />
                     </p>
@@ -533,7 +586,7 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
                           type="button"
                           aria-pressed={s.start === selectedSlot}
                           onClick={() => setSelectedSlot(s.start)}
-                          className={`rounded-xl border px-2 py-2.5 text-[13px] font-medium transition duration-200 sm:text-sm ${
+                          className={`rounded-xl border px-2 py-2.5 text-[12px] font-medium ${
                             s.start === selectedSlot ? t.sel : t.slot
                           }`}
                         >
@@ -560,20 +613,20 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
         {step === "details" && (
           <form onSubmit={submit} className="mx-auto max-w-xl space-y-4">
             <div
-              className={`flex items-center justify-between gap-3 rounded-2xl p-4 ${t.inner}`}
+              className={`flex items-center justify-between gap-3 rounded-tl-[20px] rounded-br-[20px] p-4 ${t.inner}`}
             >
               <div>
-                <p className={`text-sm font-semibold ${t.heading}`}>
+                <p className={`text-[12px] font-semibold ${t.heading}`}>
                   {dateLabel(selectedSlot)}
                 </p>
-                <p className={`text-sm ${t.accent}`}>
+                <p className={`text-[12px] font-medium ${t.accent}`}>
                   {timeLabel(selectedSlot)} · 30 min
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => goStep("pick")}
-                className={`text-sm font-medium underline-offset-4 hover:underline ${t.accent}`}
+                className={`text-[12px] font-medium underline-offset-4 hover:underline ${t.accent}`}
               >
                 Change
               </button>
@@ -609,7 +662,7 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
             />
 
             {formError && (
-              <p className="text-sm text-red-500" role="alert">
+              <p className="text-[12px] font-medium text-[#E86E0A]" role="alert">
                 {formError}
               </p>
             )}
@@ -640,13 +693,13 @@ function Scheduler({ t, onStep }: { t: Theme; onStep: () => void }) {
             >
               <Icon d={ICON.check} className="h-8 w-8" />
             </span>
-            <h3 className={`text-xl font-semibold ${t.heading}`}>
+            <h3 className={`text-lg font-semibold ${t.heading}`}>
               You&apos;re booked
             </h3>
-            <p className={`mt-2 text-sm ${t.muted}`}>
+            <p className={`mt-2 text-[12px] ${t.muted}`}>
               {dateLabel(selectedSlot)} at {timeLabel(selectedSlot)}
             </p>
-            <p className={`mt-1 text-sm ${t.muted}`}>
+            <p className={`mt-1 text-[12px] ${t.muted}`}>
               A confirmation has been sent to {email}.
             </p>
             <button type="button" onClick={reset} className={`${ghost(t)} mt-6`}>
@@ -695,32 +748,36 @@ export default function MeetingScheduler({
   }
 
   return (
-    <div ref={cardRef} className={`scroll-mt-24 rounded-3xl p-5 sm:p-8 ${t.card}`}>
-      <style>{`
-        @keyframes beFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-        .be-fade{animation:beFade .45s ease both}
-        @media (prefers-reduced-motion:reduce){.be-fade{animation:none}}
-      `}</style>
+    <div
+      ref={cardRef}
+      className={`relative overflow-hidden scroll-mt-24 rounded-tl-[36px] rounded-br-[36px] p-5 sm:p-8 ${t.card}`}
+    >
+      <CornerAccents />
 
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-4">
           <span
-            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${t.iconBox}`}
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl ${t.iconBox}`}
           >
             <Icon d={ICON.calendar} className="h-6 w-6" />
           </span>
           <div>
-            <h2 className={`text-xl font-semibold sm:text-2xl ${t.heading}`}>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1095C0]">
+              Free Consultation
+            </p>
+            <h2
+              className={`mt-1 text-xl font-bold sm:text-2xl ${t.heading}`}
+            >
               {title}
             </h2>
-            <p className={`mt-2 max-w-2xl text-sm leading-relaxed ${t.muted}`}>
+            <p className={`mt-2 max-w-2xl text-[12px] leading-relaxed ${t.muted}`}>
               {description}
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {SERVICES.map((s) => (
                 <li
                   key={s}
-                  className={`rounded-full px-3 py-1 text-xs ${t.chip}`}
+                  className={`rounded-full px-3 py-1 text-[12px] font-medium ${t.chip}`}
                 >
                   {s}
                 </li>
@@ -739,9 +796,7 @@ export default function MeetingScheduler({
           {open ? "Close" : buttonLabel}
           <Icon
             d={ICON.chevron}
-            className={`h-4 w-4 transition-transform duration-300 ${
-              open ? "rotate-180" : ""
-            }`}
+            className={`h-4 w-4 ${open ? "rotate-180" : ""}`}
           />
         </button>
       </div>
@@ -750,7 +805,7 @@ export default function MeetingScheduler({
         id={bodyId}
         inert={!open}
         aria-hidden={!open}
-        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
+        className={`relative z-10 grid ${
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >

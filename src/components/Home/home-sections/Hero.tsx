@@ -21,7 +21,7 @@ export default function Hero() {
 
         <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="max-w-[560px]">
-            <h1 className="font-display text-[clamp(2rem,4.6vw,3.5rem)]! font-medium! leading-[1.1]! tracking-[-0.02em]!">
+            <h1 className="font-display text-[clamp(2.1rem,4.7vw,3.75rem)]! font-bold! leading-[1.1]! tracking-[-0.02em]!">
               <span className="block text-softwhite">Digital</span>
               <span className="relative block w-fit text-orange">
                 security

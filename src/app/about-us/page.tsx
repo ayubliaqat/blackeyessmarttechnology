@@ -12,6 +12,7 @@ import MissionVision from "@/components/About/MissionVision";
 import WhereWeServe from "@/components/About/WhereWeServe";
 import CallToAction from "@/components/Universal/CallToAction";
 import FaqSection, { FaqItem } from "@/components/Universal/FAQSection";
+import UniversalMeetingSection from "@/components/Universal/BookAMeeting";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -68,6 +69,8 @@ export default function AboutPage() {
 
       {/* 3. Mission & Vision Section */}
       <MissionVision />
+
+      <UniversalMeetingSection />
 
       {/* 4. Where We Serve Section */}
       <WhereWeServe />

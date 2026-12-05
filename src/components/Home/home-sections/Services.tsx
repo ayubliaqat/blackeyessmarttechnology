@@ -105,63 +105,37 @@ export default function Services() {
                   className="pointer-events-none absolute inset-y-0 right-0 w-[2px] bg-gradient-to-b from-electric/35 via-transparent to-electric/25 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
                 />
 
-                {/* Top-right wavy electric corner accent */}
+                {/* Top-right solid midnight wavy corner */}
                 <svg
                   viewBox="0 0 180 120"
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-1 -top-1 h-24 w-36 transition-transform duration-300 group-hover:scale-105"
                 >
-                  <defs>
-                    <linearGradient
-                      id={`wavyTopRightGrad-${id}`}
-                      x1="100%"
-                      y1="0%"
-                      x2="0%"
-                      y2="100%"
-                    >
-                      <stop offset="0%" stopColor="#0F4B73" stopOpacity="0.36" />
-                      <stop offset="100%" stopColor="#1095C0" stopOpacity="0.14" />
-                    </linearGradient>
-                  </defs>
                   <path
                     d="M 18 0 C 34 38, 74 24, 90 62 C 106 100, 146 86, 180 120 L 180 0 Z"
-                    fill={`url(#wavyTopRightGrad-${id})`}
+                    className="fill-midnight"
                   />
                   <path
                     d="M 18 0 C 34 38, 74 24, 90 62 C 106 100, 146 86, 180 120"
-                    stroke="#1095C0"
-                    strokeOpacity="0.52"
+                    className="stroke-midnight"
                     strokeWidth="2.2"
                     fill="none"
                   />
                 </svg>
 
-                {/* Bottom-left wavy electric corner accent */}
+                {/* Bottom-left solid midnight wavy corner */}
                 <svg
                   viewBox="0 0 180 120"
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-1 -left-1 h-24 w-36 transition-transform duration-300 group-hover:scale-105"
                 >
-                  <defs>
-                    <linearGradient
-                      id={`wavyBottomLeftGrad-${id}`}
-                      x1="0%"
-                      y1="100%"
-                      x2="100%"
-                      y2="0%"
-                    >
-                      <stop offset="0%" stopColor="#0F4B73" stopOpacity="0.34" />
-                      <stop offset="100%" stopColor="#1095C0" stopOpacity="0.12" />
-                    </linearGradient>
-                  </defs>
                   <path
                     d="M 0 0 C 34 34, 74 20, 90 58 C 106 96, 146 82, 162 120 L 0 120 Z"
-                    fill={`url(#wavyBottomLeftGrad-${id})`}
+                    className="fill-midnight"
                   />
                   <path
                     d="M 0 0 C 34 34, 74 20, 90 58 C 106 96, 146 82, 162 120"
-                    stroke="#1095C0"
-                    strokeOpacity="0.48"
+                    className="stroke-midnight"
                     strokeWidth="2.2"
                     fill="none"
                   />
@@ -180,7 +154,7 @@ export default function Services() {
                     </div>
 
                     <span
-                      className="font-display text-[1.875rem] font-semibold leading-none text-midnight/12 transition-colors duration-300 group-hover:text-electric/45"
+                      className="font-display text-[1.875rem] font-semibold leading-none text-softwhite/90 transition-colors duration-300 group-hover:text-orange"
                       aria-hidden="true"
                     >
                       {String(index + 1).padStart(2, "0")}
