@@ -1,87 +1,140 @@
-"use client";
-
 import { ClipboardCheck, Sliders, Wrench, Smartphone } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-const workflowSteps = [
-  {
-    number: "01",
-    icon: ClipboardCheck,
-    title: "Free Site Assessment",
-    description: "Our certified engineers visit your property to inspect layout structures, identify security blind spots, and determine optimal camera placement.",
-  },
-  {
-    number: "02",
-    icon: Sliders,
-    title: "Custom System Design",
-    description: "We tailor a comprehensive security architecture choosing the exact lenses, NVR storage capacity, and cabling pathways suited for your budget.",
-  },
-  {
-    number: "03",
-    icon: Wrench,
-    title: "Professional Installation",
-    description: "Clean conduit wiring, secure mounting, and robust network configuration executed by our expert technical deployment team.",
-  },
-  {
-    number: "04",
-    icon: Smartphone,
-    title: "Testing & Handover",
-    description: "Rigorous system stress testing, live mobile app configuration on your smartphone, and a complete walkthrough before project sign-off.",
-  },
+/* ==========================================================================
+   Types
+   ========================================================================== */
+export type WorkflowStep = {
+  icon: LucideIcon;
+  label: string;
+  /** Optional. If left out, it is numbered automatically (01, 02, 03...) */
+  number?: string;
+};
+
+export type InstallationWorkflowProps = {
+  title?: string;
+  highlight?: string;
+  steps?: WorkflowStep[];
+  /** Optional. If left out, it becomes "{steps.length}-Step Process" */
+  badge?: string;
+  description?: string;
+};
+
+/* ==========================================================================
+   Default content (CCTV page keeps working with no props)
+   ========================================================================== */
+const DEFAULT_STEPS: WorkflowStep[] = [
+  { icon: ClipboardCheck, label: "On-Site Property Survey" },
+  { icon: Sliders, label: "Camera & Cabling Layout Plan" },
+  { icon: Wrench, label: "Clean Conduit & Hardware Setup" },
+  { icon: Smartphone, label: "Mobile App Setup & Handover" },
 ];
 
-export default function InstallationWorkflow() {
+export default function InstallationWorkflow({
+  title = "How We Deliver Your",
+  highlight = "Installation",
+  steps = DEFAULT_STEPS,
+  badge,
+  description = "From the initial walkthrough to configuring live camera feeds on your phone, our technicians handle every step cleanly without disrupting your routine.",
+}: InstallationWorkflowProps) {
+  const badgeText = badge ?? `${steps.length}-Step Process`;
+
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-bg-alt/40 relative overflow-x-clip border-b border-edge">
-      <div className="container-x">
-        
-        {/* Section Header */}
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full border border-edge bg-accent-soft px-4 py-1 text-xs font-medium text-accent">
-            Streamlined Execution
-          </span>
-          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-fg sm:text-3xl lg:text-4xl">
-            How We Deliver Your Installation
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-fg-muted">
-            A transparent, hassle-free 4-step workflow designed to take your property from vulnerable to fully secured with zero operational disruption.
-          </p>
-        </div>
+    <section
+      aria-labelledby="workflow-heading"
+      className="relative w-full overflow-x-clip bg-bg pt-6 pb-12 md:pt-8 md:pb-16 lg:pt-10 lg:pb-20"
+    >
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="relative overflow-hidden rounded-[36px_0_36px_0] border border-midnight/15 bg-white shadow-[0_22px_54px_-24px_rgba(6,28,60,0.22)]">
+          {/* Dark curved background (desktop) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+          >
+            <svg
+              viewBox="0 0 1200 420"
+              preserveAspectRatio="none"
+              className="h-full w-full"
+            >
+              <path
+                d="
+                  M 660 0
+                  C 535 45, 550 105, 675 155
+                  C 800 205, 515 245, 555 315
+                  C 585 365, 520 395, 490 420
+                  L 1200 420
+                  L 1200 0
+                  Z
+                "
+                fill="#061C3C"
+              />
+              <path
+                d="
+                  M 642 0
+                  C 517 45, 532 105, 657 155
+                  C 782 205, 497 245, 537 315
+                  C 567 365, 502 395, 472 420
+                "
+                stroke="#1095C0"
+                strokeWidth="4"
+                fill="none"
+              />
+            </svg>
+          </div>
 
-        {/* Workflow Grid */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {workflowSteps.map((step) => {
-            const Icon = step.icon;
-            return (
-              <div
-                key={step.number}
-                className="group relative flex flex-col justify-between rounded-[0_24px_0_24px] border border-edge bg-bg/60 p-6 backdrop-blur-md transition-all duration-300 hover:border-accent hover:shadow-[0_0_24px_rgba(28,232,240,0.12)] sm:p-8"
+          <div className="relative z-10 grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:p-14">
+            {/* Left: title + steps */}
+            <div className="flex flex-col items-start text-left">
+              <h2
+                id="workflow-heading"
+                className="font-display text-[1.85rem] font-semibold leading-[1.15] tracking-[-0.02em] text-[#061C3C] sm:text-[2.25rem] lg:text-[2.5rem]"
               >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex size-11 items-center justify-center rounded-[0_12px_0_12px] border border-edge bg-accent-soft text-accent transition-transform duration-300 group-hover:scale-105">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </div>
-                    <span className="font-mono text-2xl font-bold text-accent/30 group-hover:text-accent/60 transition-colors">
-                      {step.number}
-                    </span>
-                  </div>
+                {title} <span className="text-[#1095C0]">{highlight}</span>
+              </h2>
 
-                  <h3 className="mt-6 font-display text-base font-semibold text-fg">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-fg-muted">
-                    {step.description}
-                  </p>
-                </div>
+              <ul className="mt-7 w-full max-w-[460px] space-y-4">
+                {steps.map((item, index) => {
+                  const Icon = item.icon;
+                  const number =
+                    item.number ?? String(index + 1).padStart(2, "0");
 
-                <div className="mt-6 pt-4 border-t border-edge/60 flex items-center gap-1.5 text-[11px] font-medium text-accent">
-                  <span>Step {step.number} of 04</span>
-                </div>
+                  return (
+                    <li
+                      key={item.label}
+                      className="group flex items-center gap-4 border-b border-[#D9E2EC] pb-4 last:border-b-0 last:pb-0"
+                    >
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px_0_10px_0] bg-[#1095C0] text-white transition-transform duration-300 group-hover:scale-105">
+                        <Icon className="size-4" aria-hidden="true" />
+                      </span>
+
+                      <span className="font-mono text-xs font-bold text-[#1095C0]">
+                        {number}
+                      </span>
+
+                      <span className="font-display text-base font-semibold text-[#061C3C] transition-colors duration-300 group-hover:text-[#1095C0]">
+                        {item.label}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {/* Right: badge + paragraph (gets its own dark panel on mobile so white text stays readable) */}
+            <div className="flex flex-col items-start text-left text-white max-lg:rounded-[24px_0_24px_0] max-lg:bg-[#061C3C] max-lg:p-6 sm:max-lg:p-8 lg:pl-8">
+              <div className="inline-flex items-center gap-2 rounded-pill border border-[#1095C0] bg-[#0F4B73] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white">
+                <span className="size-1.5 rounded-full bg-[#F97316]" />
+                <span>{badgeText}</span>
               </div>
-            );
-          })}
-        </div>
 
+              <p className="mt-5 max-w-[40ch] text-base leading-[1.75] text-white sm:text-lg">
+                {description}
+              </p>
+
+              <div className="mt-6 h-[3px] w-16 rounded-full bg-[#1095C0]" />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
