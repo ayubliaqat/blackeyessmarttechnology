@@ -31,7 +31,7 @@ export default function ServiceHero({
   lastLine,
   description,
   primaryText = "Get a Quote",
-  primaryHref = "/contact-us",
+  primaryHref = "/contact-us ",
   secondaryText = "Explore Services",
   secondaryHref = "/services",
   maxWidth = "560px",
