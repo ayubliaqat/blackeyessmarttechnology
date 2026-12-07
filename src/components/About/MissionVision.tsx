@@ -18,21 +18,33 @@ export default function MissionVision() {
 
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".mv-reveal", {
-          y: 22,
-          opacity: 0,
-          duration: 0.65,
-          ease: "power3.out",
-          stagger: 0.12,
-          scrollTrigger: {
-            trigger: section,
-            start: "top 85%",
-            once: true,
+        gsap.fromTo(
+          ".mv-reveal",
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.35,
+            ease: "power2.out",
+            stagger: 0.06,
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 92%",
+              once: true,
+            },
           },
-        });
+        );
       });
 
-      return () => mm.revert();
+      const rafId = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+
+      return () => {
+        cancelAnimationFrame(rafId);
+        mm.revert();
+      };
     },
     { scope: rootRef },
   );
@@ -65,8 +77,8 @@ export default function MissionVision() {
 
         {/* Same-Row Two Cards */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-          {/* Card 1: Our Mission — Bold Electric Blue (#049fe7) & Orange (#E86E0A) Corners */}
-          <article className="mv-reveal group relative flex h-full flex-col justify-between overflow-hidden rounded-tl-[36px] rounded-br-[36px] border border-[#049fe7]/40 bg-white p-6 text-[#061C3C] shadow-[10px_12px_28px_rgba(6,28,60,0.12),-8px_-8px_20px_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1 hover:border-[#049fe7] hover:shadow-[14px_18px_36px_rgba(4,159,231,0.2)] sm:p-8">
+          {/* Card 1: Our Mission */}
+          <article className="mv-reveal group relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-tl-[36px] rounded-br-[36px] border border-[#049fe7]/40 bg-white p-6 text-[#061C3C] shadow-[10px_12px_28px_rgba(6,28,60,0.12),-8px_-8px_20px_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1 hover:border-[#049fe7] hover:shadow-[14px_18px_36px_rgba(4,159,231,0.2)] sm:min-h-[360px] sm:p-8">
             <svg
               aria-hidden="true"
               viewBox="0 0 160 120"
@@ -103,43 +115,45 @@ export default function MissionVision() {
               />
             </svg>
 
-            <div className="relative z-10">
-              <div className="mb-5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-[#049fe7]/40 bg-[#049fe7] text-white shadow-[0_8px_18px_-6px_rgba(4,159,231,0.55)] transition-transform duration-300 group-hover:scale-105">
-                    <Target className="size-5" aria-hidden="true" />
+            <div className="relative z-10 flex h-full flex-col justify-between pb-10 pl-4 pr-6 sm:pb-12 sm:pl-6 sm:pr-8">
+              <div>
+                <div className="mb-5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-[#049fe7]/40 bg-[#049fe7] text-white shadow-[0_8px_18px_-6px_rgba(4,159,231,0.55)] transition-transform duration-300 group-hover:scale-105">
+                      <Target className="size-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-[#061C3C] sm:text-2xl">
+                      Our <span className="text-[#049fe7]">Mission</span>
+                    </h3>
                   </div>
-                  <h3 className="font-display text-xl font-semibold tracking-tight text-[#061C3C] sm:text-2xl">
-                    Our <span className="text-[#049fe7]">Mission</span>
-                  </h3>
+
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-2xl font-bold text-[#061C3C]/15"
+                  >
+                    01
+                  </span>
                 </div>
 
-                <span
-                  aria-hidden="true"
-                  className="font-display text-2xl font-bold text-[#061C3C]/15"
-                >
-                  01
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-3 border-t border-[#061C3C]/12 pt-4 text-[13px] leading-[1.75] text-[#061C3C]/80 sm:text-[14px]">
-                <p>
-                  To deliver dependable electronic security, high-definition
-                  surveillance, access control, networking, fire alarm,
-                  intercom, sound, and smart automation infrastructure for homes,
-                  offices, and commercial spaces.
-                </p>
-                <p>
-                  Every installation is backed by disciplined site planning,
-                  clean hardware calibration, and responsive technical support
-                  from survey to handover.
-                </p>
+                <div className="flex flex-col gap-3 border-t border-[#061C3C]/12 pt-4 text-[13px] leading-[1.75] text-[#061C3C]/80 sm:text-[14px]">
+                  <p>
+                    To deliver dependable electronic security, high-definition
+                    surveillance, access control, networking, fire alarm,
+                    intercom, sound, and smart automation infrastructure for
+                    homes, offices, and commercial spaces.
+                  </p>
+                  <p>
+                    Every installation is backed by disciplined site planning,
+                    clean hardware calibration, and responsive technical support
+                    from survey to handover.
+                  </p>
+                </div>
               </div>
             </div>
           </article>
 
-          {/* Card 2: Our Vision — Bold Orange (#E86E0A) & Electric Blue (#049fe7) Corners */}
-          <article className="mv-reveal group relative flex h-full flex-col justify-between overflow-hidden rounded-tl-[36px] rounded-br-[36px] border border-[#E86E0A]/40 bg-white p-6 text-[#061C3C] shadow-[10px_12px_28px_rgba(6,28,60,0.12),-8px_-8px_20px_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E86E0A] hover:shadow-[14px_18px_36px_rgba(232,110,10,0.2)] sm:p-8">
+          {/* Card 2: Our Vision — Blue Heading Highlight & Blue Icon */}
+          <article className="mv-reveal group relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-tl-[36px] rounded-br-[36px] border border-[#049fe7]/40 bg-white p-6 text-[#061C3C] shadow-[10px_12px_28px_rgba(6,28,60,0.12),-8px_-8px_20px_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1 hover:border-[#049fe7] hover:shadow-[14px_18px_36px_rgba(4,159,231,0.2)] sm:min-h-[360px] sm:p-8">
             <svg
               aria-hidden="true"
               viewBox="0 0 160 120"
@@ -176,35 +190,37 @@ export default function MissionVision() {
               />
             </svg>
 
-            <div className="relative z-10">
-              <div className="mb-5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-[#E86E0A]/40 bg-[#E86E0A] text-white shadow-[0_8px_18px_-6px_rgba(232,110,10,0.55)] transition-transform duration-300 group-hover:scale-105">
-                    <Compass className="size-5" aria-hidden="true" />
+            <div className="relative z-10 flex h-full flex-col justify-between pb-10 pl-4 pr-6 sm:pb-12 sm:pl-6 sm:pr-8">
+              <div>
+                <div className="mb-5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-[#049fe7]/40 bg-[#049fe7] text-white shadow-[0_8px_18px_-6px_rgba(4,159,231,0.55)] transition-transform duration-300 group-hover:scale-105">
+                      <Compass className="size-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-[#061C3C] sm:text-2xl">
+                      Our <span className="text-[#049fe7]">Vision</span>
+                    </h3>
                   </div>
-                  <h3 className="font-display text-xl font-semibold tracking-tight text-[#061C3C] sm:text-2xl">
-                    Our <span className="text-[#E86E0A]">Vision</span>
-                  </h3>
+
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-2xl font-bold text-[#049fe7]/25"
+                  >
+                    02
+                  </span>
                 </div>
 
-                <span
-                  aria-hidden="true"
-                  className="font-display text-2xl font-bold text-[#E86E0A]/25"
-                >
-                  02
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-3 border-t border-[#E86E0A]/15 pt-4 text-[13px] leading-[1.75] text-[#061C3C]/80 sm:text-[14px]">
-                <p>
-                  To be the most trusted technology partner for intelligent
-                  security and connected building systems, uniting smart
-                  hardware with clear, dependable monitoring.
-                </p>
-                <p>
-                  We aim to set a lasting benchmark for engineering quality,
-                  scalability, and ongoing partnership as modern spaces evolve.
-                </p>
+                <div className="flex flex-col gap-3 border-t border-[#049fe7]/20 pt-4 text-[13px] leading-[1.75] text-[#061C3C]/80 sm:text-[14px]">
+                  <p>
+                    To be the most trusted technology partner for intelligent
+                    security and connected building systems, uniting smart
+                    hardware with clear, dependable monitoring.
+                  </p>
+                  <p>
+                    We aim to set a lasting benchmark for engineering quality,
+                    scalability, and ongoing partnership as modern spaces evolve.
+                  </p>
+                </div>
               </div>
             </div>
           </article>

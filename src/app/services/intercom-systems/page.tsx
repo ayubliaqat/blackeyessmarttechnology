@@ -1,4 +1,5 @@
-﻿import {
+﻿
+import {
   Home,
   Building2,
   Briefcase,
@@ -14,17 +15,23 @@
   Users,
   Eye,
 } from "lucide-react";
+
 import FeaturesGrid from "@/components/services/FeaturesGrid";
 import InstallationWorkflow from "@/components/services/InstallationWorkflow";
 import SectorsGrid from "@/components/services/SectorsGrid";
+import WhyChooseUs, {
+  type WhyChooseUsPoint,
+} from "@/components/services/WhyChooseUs";
+
 import CallToAction from "@/components/Universal/CallToAction";
 import FaqSection from "@/components/Universal/FAQSection";
 import ServiceHero from "@/components/Universal/servcicesHero";
 import type { Metadata } from "next";
 
 /* ==========================================================================
-   SEO Metadata for Service Page
+   SEO Metadata
    ========================================================================== */
+
 export const metadata: Metadata = {
   title: "Intercom & Video Door Phone Systems in Lahore | Black Eyes",
   description:
@@ -37,6 +44,24 @@ export const metadata: Metadata = {
     "Black Eyes Smart Technology",
   ],
 };
+
+/* ==========================================================================
+   Why Choose Us Points
+   Serializable icon names for Server Component compatibility
+   ========================================================================== */
+
+const INTERCOM_WHY_US_BULLETS: WhyChooseUsPoint[] = [
+  { icon: "shieldCheck", label: "Controlled visitor access" },
+  { icon: "checkCircle", label: "Clear video and audio" },
+  { icon: "cpu", label: "Reliable system integration" },
+  { icon: "layers", label: "Single and multi-unit setups" },
+  { icon: "headphones", label: "Simple everyday operation" },
+  { icon: "wrench", label: "Professional installation" },
+];
+
+/* ==========================================================================
+   Intercom Systems Page
+   ========================================================================== */
 
 export default function IntercomSystemsPage() {
   return (
@@ -52,7 +77,22 @@ export default function IntercomSystemsPage() {
         description="See and talk to visitors before you open the door. Video and audio intercom systems for homes, apartments, and offices across Lahore and Pakistan."
       />
 
-      {/* 2. Where we install */}
+      {/* 2. Why Choose Us */}
+      <WhyChooseUs
+        eyebrow="Why Choose BlackEyes Intercom Solutions"
+        headingPrefix="Know Who's There"
+        highlight="Stay in Control"
+        headingSuffix="at Every Entrance"
+        description="Make visitor communication easier and entry points more secure. We install video and audio intercom systems designed around your entrances, residents, staff, and everyday access needs."
+        bullets={INTERCOM_WHY_US_BULLETS}
+        image="/images/intercom-system.jpg"
+        imageAlt="Video intercom system for secure visitor communication"
+        badgeText="Smarter Entry Control"
+        ctaLabel="Request an Intercom Quote"
+        ctaHref="/contact-us"
+      />
+
+      {/* 3. Where We Install */}
       <SectorsGrid
         badge="Where We Install"
         title="Places That Need"
@@ -87,7 +127,7 @@ export default function IntercomSystemsPage() {
         ]}
       />
 
-      {/* 3. Installation process */}
+      {/* 4. Installation Process */}
       <InstallationWorkflow
         title="How We Install Your"
         highlight="Intercom"
@@ -101,7 +141,7 @@ export default function IntercomSystemsPage() {
         ]}
       />
 
-      {/* 4. Features */}
+      {/* 5. Features */}
       <FeaturesGrid
         badge="Intercom Features"
         title="Know Who's There"
@@ -147,10 +187,10 @@ export default function IntercomSystemsPage() {
         ]}
       />
 
-      {/* 5. Call to action */}
+      {/* 6. Call to Action */}
       <CallToAction />
 
-      {/* 6. FAQ */}
+      {/* 7. FAQ */}
       <FaqSection />
     </main>
   );

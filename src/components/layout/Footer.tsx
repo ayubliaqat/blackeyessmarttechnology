@@ -42,6 +42,12 @@ export default function Footer() {
   const phoneHref = "+923154143012";
   const emailAddress = "Blackeyestechnology@gmail.com";
 
+  const companyNavLinks = COMPANY_LINKS.filter(
+    (link) =>
+      link.href !== "/quote" &&
+      link.label.trim().toLowerCase() !== "get a quote",
+  );
+
   return (
     <footer className="relative w-full">
       <div className="relative w-full border-t-[3px] border-electric bg-midnight py-10 sm:py-12 lg:py-14">
@@ -59,7 +65,10 @@ export default function Footer() {
               <p className="max-w-[36ch] text-sm leading-relaxed text-silver/75">
                 {SITE.tagline}
               </p>
-              <Link href="/quote" className={`${buttonClass} w-full sm:w-auto`}>
+              <Link
+                href="/contact-us"
+                className={`${buttonClass} w-full sm:w-auto`}
+              >
                 Get a Quote
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -89,7 +98,7 @@ export default function Footer() {
             >
               <FooterTitle>Company</FooterTitle>
               <ul className="flex flex-col items-center md:items-start">
-                {COMPANY_LINKS.map((link) => {
+                {companyNavLinks.map((link) => {
                   const resolvedHref =
                     link.href === "/about"
                       ? "/about-us"

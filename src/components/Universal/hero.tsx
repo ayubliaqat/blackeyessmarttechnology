@@ -118,14 +118,15 @@ function BannerShapes() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block"
+      style={{ contain: "layout style" }}
     >
-      {/* Keeps centered text crisp and legible */}
+      {/* Keeps centered text crisp and legible on sm+ */}
       <div
         className="
-          absolute inset-x-0 top-1/2 -translate-y-1/2
-          mx-auto h-56 w-[44rem] rounded-full
-          bg-[#061C3C]/85 blur-2xl
+          absolute inset-x-0 top-1/2 hidden h-56 w-[44rem]
+          -translate-y-1/2 rounded-full bg-[#061C3C]/85
+          blur-2xl sm:mx-auto sm:block
         "
       />
 
@@ -133,9 +134,8 @@ function BannerShapes() {
       <RibbonBannerCluster
         palette="orange-lead"
         className="
-          absolute right-0 top-0 h-auto w-44 opacity-90
-          sm:w-64 sm:opacity-100
-          lg:w-80
+          absolute right-0 top-0 h-auto
+          w-64 opacity-100 lg:w-80
         "
       />
 
@@ -143,9 +143,8 @@ function BannerShapes() {
       <RibbonBannerCluster
         palette="blue-lead"
         className="
-          absolute bottom-0 left-0 h-auto w-44 -scale-100 opacity-90
-          sm:w-64 sm:opacity-100
-          lg:w-80
+          absolute bottom-0 left-0 h-auto
+          w-64 -scale-100 opacity-100 lg:w-80
         "
       />
     </div>
@@ -175,10 +174,10 @@ export default function UniversalHero({
     <section
       aria-label="Page header"
       className="
-        relative isolate flex min-h-[300px] w-full
+        relative isolate flex min-h-[280px] w-full
         items-center overflow-hidden
         bg-[#061C3C]
-        py-10 sm:min-h-[360px] sm:py-12 lg:min-h-[420px] lg:py-14
+        py-12 sm:min-h-[360px] sm:py-12 lg:min-h-[420px] lg:py-14
       "
     >
       <BannerShapes />
@@ -194,11 +193,11 @@ export default function UniversalHero({
         <span
           className="
             inline-flex items-center gap-2
-            rounded-full border border-white/30
-            bg-white/10 px-4 py-1.5
+            rounded-full border border-[#049fe7]/45
+            bg-[#061C3C] px-4 py-1.5
             text-[11px] font-semibold uppercase
             tracking-[0.16em] text-white
-            backdrop-blur-xs
+            sm:border-white/30 sm:bg-white/10 sm:backdrop-blur-xs
             sm:text-xs
           "
         >
@@ -209,8 +208,8 @@ export default function UniversalHero({
         <h1
           className="
             mt-4 max-w-4xl
-            font-display text-4xl font-bold
-            leading-[1.12] tracking-tight
+            font-display text-3xl font-bold
+            leading-[1.15] tracking-tight
             text-white
             sm:text-5xl lg:text-6xl
           "
@@ -227,22 +226,22 @@ export default function UniversalHero({
         <p
           className="
             mt-3 max-w-2xl
-            text-[12px] leading-relaxed
-            text-white/80
-            sm:text-[12px] lg:text-[12px]
+            text-sm leading-relaxed
+            text-white/85
+            sm:text-[15px]
           "
         >
           {subtitle}
         </p>
 
         {(primaryButton || secondaryButton) && (
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 flex w-full max-w-sm flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
             {primaryButton && (
               <Link
                 href={primaryButton.href}
                 className="
                   group/cta inline-flex h-11
-                  items-center justify-center gap-2
+                  w-full items-center justify-center gap-2
                   rounded-full bg-[#E86E0A]
                   px-6 text-sm font-semibold
                   text-white
@@ -251,6 +250,7 @@ export default function UniversalHero({
                   hover:-translate-y-0.5
                   hover:brightness-110
                   active:translate-y-0
+                  sm:w-auto
                 "
               >
                 <span>{primaryButton.text}</span>
@@ -270,8 +270,8 @@ export default function UniversalHero({
                 href={secondaryButton.href}
                 className="
                   group/sec inline-flex h-11
-                  items-center justify-center gap-2
-                  rounded-full border border-white/35
+                  w-full items-center justify-center gap-2
+                  rounded-full border border-[#049fe7]/50
                   bg-transparent px-6
                   text-sm font-semibold text-white
                   transition-all duration-300
@@ -279,6 +279,7 @@ export default function UniversalHero({
                   hover:border-[#E86E0A]
                   hover:bg-white/10
                   active:translate-y-0
+                  sm:w-auto sm:border-white/35
                 "
               >
                 {SecondaryIcon && (

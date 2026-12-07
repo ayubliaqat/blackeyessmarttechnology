@@ -5,6 +5,12 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 const HEADING = "Let’s secure what matters to you.";
 
+const WAVE_FILL_D =
+  "M 560 0 C 430 42, 430 98, 565 140 C 700 182, 410 225, 430 280 C 450 335, 340 375, 290 420 L 1040 420 L 1040 0 Z";
+
+const WAVE_STROKE_D =
+  "M 548 0 C 418 42, 418 98, 553 140 C 688 182, 398 225, 418 280 C 438 335, 328 375, 278 420";
+
 export default function CallToAction() {
   return (
     <section
@@ -28,10 +34,11 @@ export default function CallToAction() {
       `}</style>
 
       <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="cta-card mx-auto max-w-[1040px]">
+        <div className="cta-card mx-auto w-full max-w-[1040px]">
+          {/* Desktop/tablet wave backdrop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 hidden md:block"
           >
             <svg
               viewBox="0 0 1040 420"
@@ -52,26 +59,10 @@ export default function CallToAction() {
                 </linearGradient>
               </defs>
 
-              <path
-                d="
-                  M 560 0
-                  C 430 42, 430 98, 565 140
-                  C 700 182, 410 225, 430 280
-                  C 450 335, 340 375, 290 420
-                  L 1040 420
-                  L 1040 0
-                  Z
-                "
-                fill="url(#ctaTrueWaveGrad)"
-              />
+              <path d={WAVE_FILL_D} fill="url(#ctaTrueWaveGrad)" />
 
               <path
-                d="
-                  M 548 0
-                  C 418 42, 418 98, 553 140
-                  C 688 182, 398 225, 418 280
-                  C 438 335, 328 375, 278 420
-                "
+                d={WAVE_STROKE_D}
                 stroke="#1095C0"
                 strokeOpacity="0.45"
                 strokeWidth="5"
@@ -80,9 +71,9 @@ export default function CallToAction() {
             </svg>
           </div>
 
-          <div className="relative z-10 grid items-center gap-8 p-7 sm:p-10 md:grid-cols-[1.15fr_0.85fr] md:gap-10">
-            <div className="flex flex-col items-start text-left">
-              <div className="mb-3.5 inline-flex items-center gap-2 rounded-pill border border-electric/25 bg-softwhite px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-deepcyan">
+          <div className="relative z-10 grid items-center gap-8 p-6 sm:p-10 md:grid-cols-[1.15fr_0.85fr] md:gap-10">
+            <div className="flex w-full flex-col items-start text-left">
+              <div className="mb-3.5 inline-flex items-center gap-2 rounded-pill border border-midnight/20 bg-midnight px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-softwhite md:border-electric/25 md:bg-softwhite md:text-deepcyan">
                 <span className="size-1.5 rounded-full bg-orange" />
                 <span>Direct Consultation</span>
               </div>
@@ -121,7 +112,7 @@ export default function CallToAction() {
                 then send you a clear quote.
               </p>
 
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
                 <Link
                   href="/contact-us"
                   className="group/cta relative inline-flex h-11 w-full items-center justify-center gap-2.5 overflow-hidden rounded-pill bg-electric px-6 text-sm font-semibold text-softwhite shadow-[0_10px_26px_-8px_rgba(16,149,192,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-deepcyan hover:shadow-[0_16px_32px_-8px_rgba(15,75,115,0.65)] active:translate-y-0 sm:w-auto"
@@ -150,12 +141,12 @@ export default function CallToAction() {
               </div>
             </div>
 
-            <div className="mx-auto w-[210px] md:w-[250px]">
+            <div className="w-full rounded-2xl bg-midnight p-5 md:mx-auto md:w-[250px] md:rounded-none md:bg-transparent md:p-0">
               <svg
                 viewBox="0 0 240 240"
                 fill="none"
                 aria-hidden="true"
-                className="block h-auto w-full overflow-visible"
+                className="mx-auto block h-auto w-full max-w-[220px] overflow-visible md:max-w-none"
               >
                 <circle
                   cx="120"

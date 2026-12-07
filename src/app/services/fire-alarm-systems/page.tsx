@@ -1,4 +1,5 @@
-﻿import {
+﻿
+import {
   Home,
   Building2,
   GraduationCap,
@@ -13,17 +14,23 @@
   BellRing,
   Zap,
 } from "lucide-react";
+
 import FeaturesGrid from "@/components/services/FeaturesGrid";
 import InstallationWorkflow from "@/components/services/InstallationWorkflow";
 import SectorsGrid from "@/components/services/SectorsGrid";
+import WhyChooseUs, {
+  type WhyChooseUsPoint,
+} from "@/components/services/WhyChooseUs";
+
 import CallToAction from "@/components/Universal/CallToAction";
 import FaqSection from "@/components/Universal/FAQSection";
 import ServiceHero from "@/components/Universal/servcicesHero";
 import type { Metadata } from "next";
 
 /* ==========================================================================
-   SEO Metadata for Service Page
+   SEO Metadata
    ========================================================================== */
+
 export const metadata: Metadata = {
   title: "Fire Alarm System Installation in Lahore & Pakistan | Black Eyes",
   description:
@@ -36,6 +43,24 @@ export const metadata: Metadata = {
     "Black Eyes Smart Technology",
   ],
 };
+
+/* ==========================================================================
+   Why Choose Us Points
+   Icons are strings to keep Server Component props serializable.
+   ========================================================================== */
+
+const FIRE_ALARM_WHY_US_BULLETS: WhyChooseUsPoint[] = [
+  { icon: "shieldCheck", label: "Zone & risk layout planning" },
+  { icon: "flame", label: "Smoke & heat detector mix" },
+  { icon: "siren", label: "Clear sirens & strobes" },
+  { icon: "cpu", label: "Addressable panel clarity" },
+  { icon: "bellRing", label: "Instant phone & SMS alerts" },
+  { icon: "zap", label: "Backup battery & testing" },
+];
+
+/* ==========================================================================
+   Fire Alarm Systems Page
+   ========================================================================== */
 
 export default function FireAlarmSystemsPage() {
   return (
@@ -85,7 +110,19 @@ export default function FireAlarmSystemsPage() {
           },
         ]}
       />
-
+    <WhyChooseUs
+        eyebrow="Why Choose BlackEyes Fire Safety"
+        headingPrefix="Early Warning and"
+        highlight="Dependable Alarms"
+        headingSuffix="for Every Zone"
+        description="Detector placement, sounders, control zones, and backup power are planned around room layouts, occupancy, and fast response."
+        bullets={FIRE_ALARM_WHY_US_BULLETS}
+        image="/images/service-image.png"
+        imageAlt="Fire alarm and building safety system installation by Black Eyes"
+        badgeText="Early Alert Ready"
+        ctaLabel="Request Fire Alarm Quote"
+        ctaHref="/contact-us"
+      />
       {/* 3. Installation process */}
       <InstallationWorkflow
         title="How We Install Your"
@@ -146,10 +183,12 @@ export default function FireAlarmSystemsPage() {
         ]}
       />
 
-      {/* 5. Call to action */}
+      {/* 5. Why choose us */}
+
+      {/* 6. Call to action */}
       <CallToAction />
 
-      {/* 6. FAQ */}
+      {/* 7. FAQ */}
       <FaqSection />
     </main>
   );

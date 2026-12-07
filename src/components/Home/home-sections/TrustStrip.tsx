@@ -17,17 +17,17 @@ export default function TrustStrip() {
     >
       <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="relative overflow-hidden rounded-tl-[36px] rounded-br-[36px] border border-midnight/10 bg-softwhite px-4 py-3 shadow-[12px_12px_28px_rgba(6,28,60,0.12),-10px_-10px_24px_rgba(255,255,255,0.92),inset_0_1px_0_rgba(255,255,255,0.95)] lg:px-6 lg:py-5">
-          {/* Top electric edge accent */}
+          {/* Top orange edge accent */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-deepcyan via-electric to-midnight opacity-85"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-orange"
           />
 
-          {/* Subtle wavy electric trim on bottom-right corner */}
+          {/* Solid midnight wavy trim on bottom-right corner */}
           <svg
             viewBox="0 0 180 120"
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-1 -right-1 h-20 w-32 opacity-70"
+            className="pointer-events-none absolute -bottom-1 -right-1 h-20 w-32 opacity-100"
           >
             <defs>
               <linearGradient
@@ -37,8 +37,8 @@ export default function TrustStrip() {
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#1095C0" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#0F4B73" stopOpacity="0.32" />
+                <stop offset="0%" stopColor="#061C3C" stopOpacity="1" />
+                <stop offset="100%" stopColor="#061C3C" stopOpacity="1" />
               </linearGradient>
             </defs>
             <path
@@ -47,8 +47,8 @@ export default function TrustStrip() {
             />
             <path
               d="M 18 120 C 32 82, 72 96, 88 58 C 104 20, 144 34, 180 0"
-              stroke="#1095C0"
-              strokeOpacity="0.45"
+              stroke="#061C3C"
+              strokeOpacity="1"
               strokeWidth="2"
               fill="none"
             />
@@ -65,7 +65,7 @@ export default function TrustStrip() {
                     <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
                   </span>
 
-                  <span className="font-display text-sm font-semibold text-midnight transition-colors duration-300 group-hover:text-deepcyan">
+                  <span className="font-display text-sm font-semibold text-midnight">
                     {title}
                   </span>
                 </div>

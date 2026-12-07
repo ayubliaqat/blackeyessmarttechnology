@@ -109,7 +109,7 @@ export default function FaqSection({
               className="pointer-events-none absolute -left-5 -top-3 z-0 size-16 rounded-full bg-electric shadow-[0_14px_30px_-6px_rgba(16,149,192,0.55)]"
             />
 
-            <div className="relative z-10">
+            <div className="relative z-10 flex flex-col items-center text-center lg:items-start lg:text-left">
               <div className="mb-3.5 inline-flex items-center gap-2 rounded-pill border border-electric/25 bg-softwhite px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-deepcyan shadow-[0_6px_16px_-6px_rgba(6,28,60,0.12)]">
                 <span className="size-1.5 rounded-full bg-orange" />
                 <span>{eyebrow}</span>
@@ -124,15 +124,15 @@ export default function FaqSection({
 
               <span
                 aria-hidden="true"
-                className="mt-4 block h-[3px] w-12 rounded-full bg-gradient-to-r from-electric to-deepcyan shadow-[0_4px_12px_rgba(16,149,192,0.45)]"
+                className="mx-auto mt-4 block h-[3px] w-12 rounded-full bg-gradient-to-r from-electric to-deepcyan shadow-[0_4px_12px_rgba(16,149,192,0.45)] lg:mx-0"
               />
 
-              <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-fg-muted sm:text-base">
+              <p className="mx-auto mt-4 max-w-md text-[0.95rem] leading-relaxed text-fg-muted sm:text-base lg:mx-0">
                 {description}
               </p>
 
               {cta && (
-                <div className="mt-7">
+                <div className="mt-7 w-full sm:w-auto">
                   <Link
                     href={cta.href}
                     className="group/cta relative inline-flex h-11 w-full items-center justify-center gap-2.5 overflow-hidden rounded-pill bg-electric px-6 text-sm font-semibold text-softwhite shadow-[0_14px_30px_-6px_rgba(16,149,192,0.65),0_6px_14px_-4px_rgba(6,28,60,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-deepcyan hover:shadow-[0_20px_38px_-6px_rgba(16,149,192,0.78),0_10px_20px_-6px_rgba(6,28,60,0.3)] active:translate-y-0 sm:w-auto"

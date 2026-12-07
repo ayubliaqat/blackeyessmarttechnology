@@ -3,27 +3,42 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative z-0 bg-midnight">
-      <div className="relative isolate mx-auto flex min-h-[440px] w-full max-w-[1600px] items-start overflow-hidden pt-[32px] pb-[40px] md:min-h-[480px] md:pt-[40px] lg:h-[clamp(480px,38vw,620px)] lg:min-h-0 lg:pt-[56px] lg:pb-[40px]">
+    <section className="relative z-0 w-full bg-midnight">
+      <div className="relative isolate flex min-h-[420px] w-full items-center overflow-hidden py-12 sm:min-h-[460px] md:min-h-[480px] md:py-10 lg:h-[clamp(480px,38vw,620px)] lg:min-h-0">
+        {/* Phone: colors only, no image */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 bg-gradient-to-b from-midnight via-midnight to-midnight md:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 left-1/2 -z-10 h-64 w-64 -translate-x-1/2 rounded-full bg-electric/25 blur-3xl md:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-24 left-1/2 -z-10 h-56 w-56 -translate-x-1/2 rounded-full bg-orange/15 blur-3xl md:hidden"
+        />
+
+        {/* Tablet and up: full-width image, no side gaps on any screen */}
         <Image
-          src="/images/Homepage_baner.jpg"
+          src="/images/Home_banner_image.png"
           alt=""
           fill
           priority
-          sizes="(min-width: 1600px) 1600px, 100vw"
-          className="-z-20 object-cover object-[78%_center] md:object-[72%_center] lg:object-right"
+          sizes="100vw"
+          className="-z-20 hidden object-cover object-[72%_center] md:block lg:object-right"
         />
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-b from-midnight/85 via-midnight/65 to-midnight/90 lg:bg-gradient-to-r lg:from-midnight/70 lg:via-midnight/20 lg:to-transparent"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-b from-midnight/85 via-midnight/65 to-midnight/90 md:block lg:bg-gradient-to-r lg:from-midnight/80 lg:via-midnight/30 lg:to-transparent"
         />
 
-        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="max-w-[560px]">
+        <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="mx-auto max-w-[560px] text-center md:mx-0 md:text-left">
             <h1 className="font-display text-[clamp(2.1rem,4.7vw,3.75rem)]! font-bold! leading-[1.1]! tracking-[-0.02em]!">
               <span className="block text-softwhite">Digital</span>
-              <span className="relative block w-fit text-orange">
+              <span className="relative mx-auto block w-fit text-orange md:mx-0">
                 security
                 <svg
                   aria-hidden="true"
@@ -43,13 +58,13 @@ export default function Hero() {
               <span className="block text-electric">you need.</span>
             </h1>
 
-            <p className="mt-5 max-w-[48ch] text-[0.9375rem] font-normal leading-relaxed text-silver/80 md:mt-6 md:text-base">
+            <p className="mx-auto mt-5 max-w-[48ch] text-[0.9375rem] font-normal leading-relaxed text-silver/80 md:mx-0 md:mt-6 md:text-base">
               Smart surveillance, biometric access control and advanced
               security systems that protect your people, property and business
               around the clock.
             </p>
 
-            <div className="mt-6 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:items-center md:mt-8">
+            <div className="mt-6 flex flex-col items-center gap-3 min-[480px]:flex-row min-[480px]:justify-center md:mt-8 md:justify-start">
               <Link
                 href="/contact"
                 className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-pill bg-orange px-6 text-sm font-medium whitespace-nowrap text-softwhite min-[480px]:w-auto lg:h-10"

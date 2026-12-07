@@ -66,7 +66,7 @@ export default function Services() {
     <section
       id="services"
       aria-label="Services"
-      className="relative w-full overflow-x-clip bg-bg pt-8 pb-14 md:pt-10 md:pb-20 lg:pt-12 lg:pb-24"
+      className="relative w-full overflow-x-clip bg-bg pt-4 pb-14 md:pt-6 md:pb-20 lg:pt-8 lg:pb-24"
     >
       <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Section heading */}
@@ -77,7 +77,23 @@ export default function Services() {
           </span>
 
           <h2 className="font-display text-[1.8rem] font-semibold leading-[1.15] tracking-[-0.02em] text-midnight sm:text-[2.25rem] lg:text-[2.6rem]">
-            Our Core <span className="text-electric">Security</span> Services
+            Our Core{" "}
+            <span className="relative inline-block text-electric">
+              Security Services
+              <svg
+                viewBox="0 0 240 12"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-2 left-0 h-2.5 w-full stroke-orange"
+              >
+                <path
+                  d="M 0 6 Q 15 1, 30 6 T 60 6 T 90 6 T 120 6 T 150 6 T 180 6 T 210 6 T 240 6"
+                  fill="none"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
           </h2>
 
           <p className="max-w-[52ch] text-[0.95rem] leading-relaxed text-fg-muted md:text-base">
@@ -105,23 +121,31 @@ export default function Services() {
                   className="pointer-events-none absolute inset-y-0 right-0 w-[2px] bg-gradient-to-b from-electric/35 via-transparent to-electric/25 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
                 />
 
-                {/* Top-right solid midnight wavy corner */}
-                <svg
-                  viewBox="0 0 180 120"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-1 -top-1 h-24 w-36 transition-transform duration-300 group-hover:scale-105"
-                >
-                  <path
-                    d="M 18 0 C 34 38, 74 24, 90 62 C 106 100, 146 86, 180 120 L 180 0 Z"
-                    className="fill-midnight"
-                  />
-                  <path
-                    d="M 18 0 C 34 38, 74 24, 90 62 C 106 100, 146 86, 180 120"
-                    className="stroke-midnight"
-                    strokeWidth="2.2"
-                    fill="none"
-                  />
-                </svg>
+                {/* Top-right solid midnight wavy corner with index number inside */}
+                <div className="pointer-events-none absolute -right-1 -top-1 h-24 w-36 transition-transform duration-300 group-hover:scale-105">
+                  <svg
+                    viewBox="0 0 180 120"
+                    aria-hidden="true"
+                    className="h-full w-full"
+                  >
+                    <path
+                      d="M 18 0 C 34 38, 74 24, 90 62 C 106 100, 146 86, 180 120 L 180 0 Z"
+                      className="fill-midnight"
+                    />
+                    <path
+                      d="M 18 0 C 34 38, 74 24, 90 62 C 106 100, 146 86, 180 120"
+                      className="stroke-midnight"
+                      strokeWidth="2.2"
+                      fill="none"
+                    />
+                  </svg>
+                  <span
+                    className="absolute right-4 top-3.5 font-display text-[1.5rem] font-semibold leading-none text-softwhite transition-colors duration-300 group-hover:text-orange"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
 
                 {/* Bottom-left solid midnight wavy corner */}
                 <svg
@@ -142,22 +166,13 @@ export default function Services() {
                 </svg>
 
                 <div className="relative z-10">
-                  {/* Top row: Neumorphic icon badge + Tag + Number */}
-                  <div className="mb-6 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex size-12 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-electric/25 bg-bg text-deepcyan shadow-[5px_5px_12px_rgba(6,28,60,0.1),-4px_-4px_10px_rgba(255,255,255,0.95)] transition-all duration-300 group-hover:border-electric group-hover:bg-electric group-hover:text-softwhite group-hover:shadow-[0_10px_22px_-6px_rgba(16,149,192,0.55)]">
-                        <Icon className="size-5" strokeWidth={2} />
-                      </div>
-                      <span className="rounded-pill border border-midnight/10 bg-bg px-3 py-1 text-[0.7rem] font-medium uppercase tracking-wider text-fg-muted shadow-[inset_2px_2px_5px_rgba(6,28,60,0.06),inset_-2px_-2px_5px_rgba(255,255,255,0.9)]">
-                        {tag}
-                      </span>
+                  {/* Top row: Neumorphic icon badge + Tag */}
+                  <div className="mb-6 flex items-center gap-3 pr-20">
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-electric/25 bg-bg text-deepcyan shadow-[5px_5px_12px_rgba(6,28,60,0.1),-4px_-4px_10px_rgba(255,255,255,0.95)] transition-all duration-300 group-hover:border-electric group-hover:bg-electric group-hover:text-softwhite group-hover:shadow-[0_10px_22px_-6px_rgba(16,149,192,0.55)]">
+                      <Icon className="size-5" strokeWidth={2} />
                     </div>
-
-                    <span
-                      className="font-display text-[1.875rem] font-semibold leading-none text-softwhite/90 transition-colors duration-300 group-hover:text-orange"
-                      aria-hidden="true"
-                    >
-                      {String(index + 1).padStart(2, "0")}
+                    <span className="rounded-pill border border-midnight/10 bg-bg px-3 py-1 text-[0.7rem] font-medium uppercase tracking-wider text-fg-muted shadow-[inset_2px_2px_5px_rgba(6,28,60,0.06),inset_-2px_-2px_5px_rgba(255,255,255,0.9)]">
+                      {tag}
                     </span>
                   </div>
 
@@ -194,7 +209,7 @@ export default function Services() {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-softwhite/30 to-transparent transition-transform duration-700 ease-out group-hover/btn:translate-x-full"
                   />
-                  <span className="relative z-10">View Details</span>
+                  <span className="relative z-10">Explore Now</span>
                   <ArrowRight
                     className="relative z-10 size-4 transition-transform duration-300 group-hover/btn:translate-x-1.5"
                     aria-hidden="true"
@@ -206,7 +221,7 @@ export default function Services() {
         </div>
 
         {/* Bottom primary CTA */}
-        <div className="mt-12 flex justify-center lg:mt-14">
+        {/* <div className="mt-12 flex justify-center lg:mt-14">
           <Link
             href="/services"
             className="group/cta relative inline-flex h-12 items-center justify-center gap-2.5 overflow-hidden rounded-pill bg-electric px-7 text-sm font-semibold text-softwhite shadow-[8px_8px_20px_rgba(15,75,115,0.28),-4px_-4px_12px_rgba(255,255,255,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-deepcyan hover:shadow-[0_16px_34px_-6px_rgba(16,149,192,0.7)] active:translate-y-0"
@@ -221,7 +236,7 @@ export default function Services() {
               aria-hidden="true"
             />
           </Link>
-        </div>
+        </div> */}
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
-﻿import {
+﻿
+import {
   Home,
   Briefcase,
   GraduationCap,
@@ -13,17 +14,23 @@
   Gauge,
   LifeBuoy,
 } from "lucide-react";
+
 import FeaturesGrid from "@/components/services/FeaturesGrid";
 import InstallationWorkflow from "@/components/services/InstallationWorkflow";
 import SectorsGrid from "@/components/services/SectorsGrid";
+import WhyChooseUs, {
+  type WhyChooseUsPoint,
+} from "@/components/services/WhyChooseUs";
+
 import CallToAction from "@/components/Universal/CallToAction";
 import FaqSection from "@/components/Universal/FAQSection";
 import ServiceHero from "@/components/Universal/servcicesHero";
 import type { Metadata } from "next";
 
 /* ==========================================================================
-   SEO Metadata for Service Page
+   SEO Metadata
    ========================================================================== */
+
 export const metadata: Metadata = {
   title: "Networking, Wi-Fi & Structured Cabling in Lahore | Black Eyes",
   description:
@@ -36,6 +43,23 @@ export const metadata: Metadata = {
     "Black Eyes Smart Technology",
   ],
 };
+
+/* ==========================================================================
+   Why Choose Us Points
+   ========================================================================== */
+
+const NETWORKING_WHY_US_BULLETS: WhyChooseUsPoint[] = [
+  { icon: "cpu", label: "Reliable Wi-Fi coverage" },
+  { icon: "layers", label: "Organized structured cabling" },
+  { icon: "cpu", label: "Professional network integration" },
+  { icon: "shieldCheck", label: "Secure network configuration" },
+  { icon: "checkCircle", label: "Speed and coverage testing" },
+  { icon: "headphones", label: "Ongoing technical support" },
+];
+
+/* ==========================================================================
+   Networking Page
+   ========================================================================== */
 
 export default function NetworkingPage() {
   return (
@@ -51,7 +75,22 @@ export default function NetworkingPage() {
         description="Strong Wi-Fi, clean cabling, and secure networks for offices, homes, and campuses, set up properly across Lahore and Pakistan."
       />
 
-      {/* 2. Where we install */}
+      {/* 2. Why Choose Us */}
+      <WhyChooseUs
+        eyebrow="Why Choose BlackEyes Networking"
+        headingPrefix="Build a Network"
+        highlight="That Works"
+        headingSuffix="Without Compromise"
+        description="From Wi-Fi coverage and structured cabling to secure network equipment, we build reliable connections around your space, devices, and daily workload."
+        bullets={NETWORKING_WHY_US_BULLETS}
+        image="/images/networking.jpg"
+        imageAlt="Professional networking and structured cabling installation"
+        badgeText="Reliable Connectivity"
+        ctaLabel="Discuss Your Network"
+        ctaHref="/contact-us"
+      />
+
+      {/* 3. Where We Install */}
       <SectorsGrid
         badge="Where We Install"
         title="Networks We Build"
@@ -86,7 +125,7 @@ export default function NetworkingPage() {
         ]}
       />
 
-      {/* 3. Installation process */}
+      {/* 4. Installation Process */}
       <InstallationWorkflow
         title="How We Build Your"
         highlight="Network"
@@ -100,7 +139,7 @@ export default function NetworkingPage() {
         ]}
       />
 
-      {/* 4. Features */}
+      {/* 5. Features */}
       <FeaturesGrid
         badge="Network Features"
         title="A Network You Can"
@@ -146,10 +185,10 @@ export default function NetworkingPage() {
         ]}
       />
 
-      {/* 5. Call to action */}
+      {/* 6. Call to Action */}
       <CallToAction />
 
-      {/* 6. FAQ */}
+      {/* 7. FAQ */}
       <FaqSection />
     </main>
   );

@@ -51,7 +51,7 @@ export default function ContactInfoStrip() {
         className="pointer-events-none absolute bottom-0 left-5 h-[2px] w-8 bg-[#1095C0]"
       />
 
-      <ul className="m-0 flex list-none flex-row items-center divide-x divide-[#061C3C]/15 overflow-x-auto p-0 px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:justify-between lg:overflow-visible lg:px-8">
+      <ul className="m-0 flex list-none flex-col divide-y divide-[#061C3C]/15 px-5 py-1 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:divide-x lg:divide-y-0 lg:px-8 lg:py-0">
         {CONTACT_INFO.map((item) => {
           const Icon = item.icon;
           const content = (
@@ -61,17 +61,20 @@ export default function ContactInfoStrip() {
                 style={{ color: item.color }}
                 aria-hidden="true"
               />
-              <span>{item.value}</span>
+              <span className="break-words">{item.value}</span>
             </>
           );
 
           return (
             <li
               key={item.key}
-              className="flex shrink-0 items-center gap-2.5 whitespace-nowrap px-5 py-4 text-[12px] leading-[1.4] text-[#061C3C] first:pl-0 last:pr-0 lg:shrink lg:flex-1 lg:justify-center lg:whitespace-normal lg:first:justify-start lg:last:justify-end"
+              className="flex w-full items-center gap-3 py-3.5 text-[12px] leading-[1.45] text-[#061C3C] lg:w-auto lg:flex-1 lg:justify-center lg:gap-2.5 lg:px-5 lg:py-4 lg:first:justify-start lg:first:pl-0 lg:last:justify-end lg:last:pr-0"
             >
               {item.href ? (
-                <a href={item.href} className="flex items-center gap-2.5">
+                <a
+                  href={item.href}
+                  className="flex w-full items-center gap-3 lg:w-auto lg:gap-2.5"
+                >
                   {content}
                 </a>
               ) : (

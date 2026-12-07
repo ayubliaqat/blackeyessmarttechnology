@@ -49,7 +49,7 @@ export default function InstallationWorkflow({
           {/* Dark curved background (desktop) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 hidden lg:block"
           >
             <svg
               viewBox="0 0 1200 420"
@@ -82,17 +82,17 @@ export default function InstallationWorkflow({
             </svg>
           </div>
 
-          <div className="relative z-10 grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:p-14">
+          <div className="relative z-10 grid items-center gap-7 p-5 sm:gap-8 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:p-14">
             {/* Left: title + steps */}
             <div className="flex flex-col items-start text-left">
               <h2
                 id="workflow-heading"
-                className="font-display text-[1.85rem] font-semibold leading-[1.15] tracking-[-0.02em] text-[#061C3C] sm:text-[2.25rem] lg:text-[2.5rem]"
+                className="font-display text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.02em] text-[#061C3C] sm:text-[2.25rem] lg:text-[2.5rem]"
               >
                 {title} <span className="text-[#1095C0]">{highlight}</span>
               </h2>
 
-              <ul className="mt-7 w-full max-w-[460px] space-y-4">
+              <ul className="mt-6 w-full max-w-[460px] space-y-3.5 sm:mt-7 sm:space-y-4">
                 {steps.map((item, index) => {
                   const Icon = item.icon;
                   const number =
@@ -101,7 +101,7 @@ export default function InstallationWorkflow({
                   return (
                     <li
                       key={item.label}
-                      className="group flex items-center gap-4 border-b border-[#D9E2EC] pb-4 last:border-b-0 last:pb-0"
+                      className="group flex items-center gap-3.5 border-b border-[#D9E2EC] pb-3.5 last:border-b-0 last:pb-0 sm:gap-4 sm:pb-4"
                     >
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px_0_10px_0] bg-[#1095C0] text-white transition-transform duration-300 group-hover:scale-105">
                         <Icon className="size-4" aria-hidden="true" />
@@ -111,7 +111,7 @@ export default function InstallationWorkflow({
                         {number}
                       </span>
 
-                      <span className="font-display text-base font-semibold text-[#061C3C] transition-colors duration-300 group-hover:text-[#1095C0]">
+                      <span className="font-display text-sm font-semibold text-[#061C3C] transition-colors duration-300 group-hover:text-[#1095C0] sm:text-base">
                         {item.label}
                       </span>
                     </li>
@@ -121,17 +121,17 @@ export default function InstallationWorkflow({
             </div>
 
             {/* Right: badge + paragraph (gets its own dark panel on mobile so white text stays readable) */}
-            <div className="flex flex-col items-start text-left text-white max-lg:rounded-[24px_0_24px_0] max-lg:bg-[#061C3C] max-lg:p-6 sm:max-lg:p-8 lg:pl-8">
+            <div className="flex flex-col items-start text-left text-white max-lg:rounded-[24px_0_24px_0] max-lg:bg-[#061C3C] max-lg:p-5 sm:max-lg:p-8 lg:pl-8">
               <div className="inline-flex items-center gap-2 rounded-pill border border-[#1095C0] bg-[#0F4B73] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white">
                 <span className="size-1.5 rounded-full bg-[#F97316]" />
                 <span>{badgeText}</span>
               </div>
 
-              <p className="mt-5 max-w-[40ch] text-base leading-[1.75] text-white sm:text-lg">
+              <p className="mt-4 max-w-[40ch] text-sm leading-[1.75] text-white sm:mt-5 sm:text-lg">
                 {description}
               </p>
 
-              <div className="mt-6 h-[3px] w-16 rounded-full bg-[#1095C0]" />
+              <div className="mt-5 h-[3px] w-16 rounded-full bg-[#1095C0] sm:mt-6" />
             </div>
           </div>
         </div>

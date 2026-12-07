@@ -74,7 +74,7 @@ export default function WhoWeAre() {
             defaults: { ease: "power3.out" },
             scrollTrigger: {
               trigger: ".who-grid",
-              start: "top 80%",
+              start: "top 88%",
               once: true,
             },
           })
@@ -84,39 +84,39 @@ export default function WhoWeAre() {
               yPercent: 110,
               opacity: 0,
               rotateX: -25,
-              duration: 0.9,
+              duration: 0.75,
               ease: "power4.out",
-              stagger: 0.07,
+              stagger: 0.06,
             },
-            0.15,
+            0.1,
           )
           .from(
             ".who-p",
             {
-              y: 22,
+              y: 18,
               opacity: 0,
               filter: "blur(6px)",
-              duration: 1,
-              stagger: 0.14,
+              duration: 0.8,
+              stagger: 0.12,
               clearProps: "filter",
             },
-            0.6,
+            0.45,
           )
           .to(
             draw,
             {
               strokeDashoffset: 0,
-              duration: 1.4,
-              stagger: 0.12,
+              duration: 1.2,
+              stagger: 0.1,
               ease: "power2.inOut",
             },
-            0.3,
+            0.25,
           )
-          .to(fades, { opacity: 1, duration: 1, stagger: 0.12 }, 0.8)
+          .to(fades, { opacity: 1, duration: 0.85, stagger: 0.1 }, 0.65)
           .to(
             ".eye-pupil-scale",
-            { scale: 1, duration: 1, ease: "back.out(1.8)" },
-            1.3,
+            { scale: 1, duration: 0.85, ease: "back.out(1.8)" },
+            1.05,
           );
 
         /* ---------- Idle motion ---------- */
@@ -202,7 +202,7 @@ export default function WhoWeAre() {
 
         /* ---------- The eye floats gently up and down ---------- */
         gsap.to(".who-eye-float", {
-          y: -10,
+          y: -8,
           duration: 3.2,
           repeat: -1,
           yoyo: true,
@@ -212,9 +212,9 @@ export default function WhoWeAre() {
         /* ---------- Gentle parallax on the eye and glow ---------- */
         gsap.fromTo(
           ".who-eye-wrap",
-          { yPercent: 4 },
+          { yPercent: 3 },
           {
-            yPercent: -4,
+            yPercent: -3,
             ease: "none",
             scrollTrigger: {
               trigger: section,
@@ -226,8 +226,8 @@ export default function WhoWeAre() {
         );
 
         gsap.to(".who-orb", {
-          yPercent: 25,
-          xPercent: 6,
+          yPercent: 20,
+          xPercent: 5,
           ease: "none",
           scrollTrigger: {
             trigger: section,
@@ -244,7 +244,14 @@ export default function WhoWeAre() {
         };
       });
 
-      return () => mm.revert();
+      const rafId = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+
+      return () => {
+        cancelAnimationFrame(rafId);
+        mm.revert();
+      };
     },
     { scope: sectionRef },
   );
@@ -254,7 +261,7 @@ export default function WhoWeAre() {
       ref={sectionRef}
       id="who-we-are"
       aria-label="Who we are"
-      className="section who-sec relative overflow-hidden bg-white text-[#061C3C]"
+      className="section who-sec relative overflow-x-clip bg-white text-[#061C3C]"
     >
       <style>{`
         .who-sec {
@@ -325,7 +332,7 @@ export default function WhoWeAre() {
         aria-hidden="true"
         viewBox="0 0 220 220"
         fill="none"
-        className="pointer-events-none absolute -left-8 -top-8 h-36 w-36 sm:h-44 sm:w-44"
+        className="pointer-events-none absolute -left-8 -top-8 h-28 w-28 sm:h-44 sm:w-44"
       >
         <path
           d="M 0 0 L 170 0 C 110 16, 62 64, 46 124 L 0 170 Z"
@@ -354,7 +361,7 @@ export default function WhoWeAre() {
         aria-hidden="true"
         viewBox="0 0 220 220"
         fill="none"
-        className="pointer-events-none absolute -bottom-8 -right-8 h-36 w-36 sm:h-44 sm:w-44"
+        className="pointer-events-none absolute -bottom-8 -right-8 h-28 w-28 sm:h-44 sm:w-44"
       >
         <path
           d="M 220 220 L 50 220 C 110 204, 158 156, 174 96 L 220 50 Z"
@@ -381,7 +388,7 @@ export default function WhoWeAre() {
       {/* Ambient glow */}
       <div
         aria-hidden="true"
-        className="who-orb pointer-events-none absolute -left-32 top-8 size-[360px] rounded-full opacity-55 blur-3xl"
+        className="who-orb pointer-events-none absolute -left-24 top-8 size-64 rounded-full opacity-55 blur-3xl sm:-left-32 sm:size-[360px]"
         style={{
           background:
             "radial-gradient(circle, rgba(232, 110, 10, 0.14) 0%, rgba(4, 159, 231, 0.1) 55%, transparent 75%)",
@@ -390,8 +397,8 @@ export default function WhoWeAre() {
 
       <div className="container-x relative">
         {/* ---------- Text left, compact visual viewport right ---------- */}
-        <div className="who-grid mx-auto grid max-w-[980px] items-center gap-8 lg:grid-cols-[1fr_320px] lg:gap-12">
-          <div className="order-2 flex flex-col justify-center lg:order-1">
+        <div className="who-grid mx-auto grid max-w-[980px] grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_320px] lg:gap-12">
+          <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
             <span className="mb-2.5 inline-flex w-fit items-center gap-2 rounded-full border border-[#049fe7]/35 bg-[#049fe7]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#061C3C]">
               <span className="size-1.5 rounded-full bg-[#E86E0A]" />
               About BlackEyes
@@ -446,26 +453,26 @@ export default function WhoWeAre() {
           </div>
 
           {/* Compact Animated Viewport Card */}
-          <div className="who-eye-wrap relative order-1 mx-auto w-full max-w-[260px] sm:max-w-[290px] lg:order-2 lg:mx-0 lg:max-w-[320px]">
+          <div className="who-eye-wrap relative order-1 mx-auto w-full max-w-[235px] sm:max-w-[280px] lg:order-2 lg:mx-0 lg:max-w-[320px]">
             {/* Corner shape accents around the card */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-2.5 -top-2.5 h-12 w-12 rounded-tl-[24px] border-l-[3px] border-t-[3px] border-[#E86E0A]"
+              className="pointer-events-none absolute -left-2 -top-2 h-10 w-10 rounded-tl-[20px] border-l-[3px] border-t-[3px] border-[#E86E0A] sm:-left-2.5 sm:-top-2.5 sm:h-12 sm:w-12 sm:rounded-tl-[24px]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-2.5 -right-2.5 h-12 w-12 rounded-br-[24px] border-b-[3px] border-r-[3px] border-[#049fe7]"
+              className="pointer-events-none absolute -bottom-2 -right-2 h-10 w-10 rounded-br-[20px] border-b-[3px] border-r-[3px] border-[#049fe7] sm:-bottom-2.5 sm:-right-2.5 sm:h-12 sm:w-12 sm:rounded-br-[24px]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-1.5 -top-1.5 size-3.5 rounded-full border-2 border-[#049fe7] bg-white"
+              className="pointer-events-none absolute -right-1.5 -top-1.5 size-3 rounded-full border-2 border-[#049fe7] bg-white sm:size-3.5"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-1.5 -left-1.5 size-3.5 rounded-full border-2 border-[#E86E0A] bg-white"
+              className="pointer-events-none absolute -bottom-1.5 -left-1.5 size-3 rounded-full border-2 border-[#E86E0A] bg-white sm:size-3.5"
             />
 
-            <div className="who-eye-float relative rounded-tl-[24px] rounded-br-[24px] border border-[#049fe7]/25 bg-white p-4 shadow-[0_14px_34px_-12px_rgba(6,28,60,0.16)] sm:p-5">
+            <div className="who-eye-float relative overflow-hidden rounded-tl-[24px] rounded-br-[24px] border border-[#049fe7]/25 bg-white p-3.5 shadow-[0_14px_34px_-12px_rgba(6,28,60,0.16)] sm:p-5">
               <div
                 aria-hidden="true"
                 className="eye-glow eye-glow-ring pointer-events-none absolute inset-[12%] rounded-full blur-2xl"
@@ -480,7 +487,7 @@ export default function WhoWeAre() {
                 viewBox="0 0 400 400"
                 fill="none"
                 aria-hidden="true"
-                className="relative block h-auto w-full overflow-visible"
+                className="relative block h-auto w-full"
               >
                 <defs>
                   <radialGradient id="whoIris" cx="50%" cy="50%" r="50%">
@@ -573,7 +580,7 @@ export default function WhoWeAre() {
                   className="eye-hud"
                   fontSize="10.5"
                   fontWeight="600"
-                  letterSpacing="2.5"
+                  letterSpacing="2"
                   style={{
                     fontFamily:
                       "ui-monospace, SFMono-Regular, Menlo, monospace",
@@ -582,13 +589,13 @@ export default function WhoWeAre() {
                   <text x="56" y="48" fill="#E86E0A">
                     REC ● LIVE
                   </text>
-                  <text x="376" y="48" textAnchor="end" fill="#061C3C">
+                  <text x="372" y="48" textAnchor="end" fill="#061C3C">
                     SYS.01 // 4K
                   </text>
-                  <text x="36" y="362" fill="#1095C0">
+                  <text x="28" y="362" fill="#1095C0">
                     LAT: 31.52° N
                   </text>
-                  <text x="376" y="362" textAnchor="end" fill="#049fe7">
+                  <text x="372" y="362" textAnchor="end" fill="#049fe7">
                     ENCRYPTED
                   </text>
                 </g>

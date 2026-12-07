@@ -1,14 +1,13 @@
-﻿import FeaturesGrid from "@/components/services/FeaturesGrid";
+﻿
+import FeaturesGrid from "@/components/services/FeaturesGrid";
 import InstallationWorkflow from "@/components/services/InstallationWorkflow";
 import SectorsGrid from "@/components/services/SectorsGrid";
+import WhyChooseUs from "@/components/services/WhyChooseUs";
 import CallToAction from "@/components/Universal/CallToAction";
 import FaqSection from "@/components/Universal/FAQSection";
 import ServiceHero from "@/components/Universal/servcicesHero";
 import type { Metadata } from "next";
 
-/* ==========================================================================
-   SEO Metadata for Service Page
-   ========================================================================== */
 export const metadata: Metadata = {
   title:
     "Professional CCTV Surveillance & Security Systems in Lahore | Black Eyes",
@@ -24,8 +23,7 @@ export const metadata: Metadata = {
 
 export default function CctvServicePage() {
   return (
-    <main className="w-full bg-bg">
-      {/* 1. Hero Section with updated title, subtitle, and action buttons */}
+    <div className="w-full bg-bg">
       <ServiceHero
         image="/images/camera_suveleliance.jpg"
         imageAlt="Professional CCTV surveillance system"
@@ -36,20 +34,18 @@ export default function CctvServicePage() {
         description="Enterprise-grade CCTV surveillance installations, 4K night vision cameras, and remote mobile monitoring across Lahore and Pakistan."
       />
 
-      {/* 
-        TODO: Next modular service sections to insert here one by one:
-        - FeaturesGrid (Technical specs & hardware highlights)
-        - InstallationWorkflow (Step-by-step installation process)
-        - SectorsGrid (Properties we secure: Residential, Commercial, Industrial)
-      */}
-
-      {/* 2. FAQ Section */}
       <SectorsGrid />
+ <WhyChooseUs
+        image="/images/service-image.png"
+        imageAlt="Professional CCTV technician installing a surveillance camera"
+      />
       <InstallationWorkflow />
-       <FeaturesGrid />
+
+      <FeaturesGrid />
+
       <CallToAction />
+
       <FaqSection />
-      {/* 3. Final Conversion CTA */}
-    </main>
+    </div>
   );
 }

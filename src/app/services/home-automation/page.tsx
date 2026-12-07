@@ -1,4 +1,5 @@
-﻿import {
+﻿
+import {
   Home,
   Building2,
   Briefcase,
@@ -13,17 +14,23 @@
   Lock,
   Zap,
 } from "lucide-react";
+
 import FeaturesGrid from "@/components/services/FeaturesGrid";
 import InstallationWorkflow from "@/components/services/InstallationWorkflow";
 import SectorsGrid from "@/components/services/SectorsGrid";
+import WhyChooseUs, {
+  type WhyChooseUsPoint,
+} from "@/components/services/WhyChooseUs";
+
 import CallToAction from "@/components/Universal/CallToAction";
 import FaqSection from "@/components/Universal/FAQSection";
 import ServiceHero from "@/components/Universal/servcicesHero";
 import type { Metadata } from "next";
 
 /* ==========================================================================
-   SEO Metadata for Service Page
+   SEO Metadata
    ========================================================================== */
+
 export const metadata: Metadata = {
   title: "Smart Home Automation in Lahore & Pakistan | Black Eyes",
   description:
@@ -36,6 +43,24 @@ export const metadata: Metadata = {
     "Black Eyes Smart Technology",
   ],
 };
+
+/* ==========================================================================
+   Why Choose Us Points
+   Serializable icon names for Server Component compatibility
+   ========================================================================== */
+
+const HOME_AUTOMATION_WHY_US_BULLETS: WhyChooseUsPoint[] = [
+  { icon: "cpu", label: "Smart device integration" },
+  { icon: "zap", label: "Energy-saving automation" },
+  { icon: "wrench", label: "Professional installation" },
+  { icon: "shieldCheck", label: "Secure remote access" },
+  { icon: "headphones", label: "Easy-to-use app setup" },
+  { icon: "checkCircle", label: "Reliable everyday control" },
+];
+
+/* ==========================================================================
+   Home Automation Page
+   ========================================================================== */
 
 export default function HomeAutomationPage() {
   return (
@@ -51,7 +76,22 @@ export default function HomeAutomationPage() {
         description="Control your lights, AC, curtains, and door locks from your phone or with your voice. Clean installation for homes and offices across Lahore and Pakistan."
       />
 
-      {/* 2. Where we install */}
+      {/* 2. Why Choose Us */}
+      <WhyChooseUs
+        eyebrow="Why Choose BlackEyes Automation"
+        headingPrefix="Make Everyday Living"
+        highlight="Smarter and Easier"
+        headingSuffix=""
+        description="Bring lighting, climate, curtains, and door controls together in one convenient system. We plan and install smart automation around your space, your routine, and the way you like to live."
+        bullets={HOME_AUTOMATION_WHY_US_BULLETS}
+        image="/images/home-automation.jpg"
+        imageAlt="Smart home automation system with connected home controls"
+        badgeText="Smart Living"
+        ctaLabel="Explore Smart Solutions"
+        ctaHref="/contact-us"
+      />
+
+      {/* 3. Where We Install */}
       <SectorsGrid
         badge="Where We Install"
         title="Spaces We Make Smart"
@@ -86,7 +126,7 @@ export default function HomeAutomationPage() {
         ]}
       />
 
-      {/* 3. Installation process */}
+      {/* 4. Installation Process */}
       <InstallationWorkflow
         title="How We Set Up Your"
         highlight="Smart Home"
@@ -100,7 +140,7 @@ export default function HomeAutomationPage() {
         ]}
       />
 
-      {/* 4. Features */}
+      {/* 5. Features */}
       <FeaturesGrid
         badge="Smart Home Features"
         title="Comfort, Control and"
@@ -146,10 +186,10 @@ export default function HomeAutomationPage() {
         ]}
       />
 
-      {/* 5. Call to action */}
+      {/* 6. Call to Action */}
       <CallToAction />
 
-      {/* 6. FAQ */}
+      {/* 7. FAQ */}
       <FaqSection />
     </main>
   );

@@ -260,12 +260,14 @@ export default function Header() {
             {NAV_LINKS.map((item) => {
               const mappedHref = getMappedHref(item.href);
               if ("children" in item) {
+                const subListId = `mobile-submenu-${item.label.toLowerCase().replace(/\s+/g, "-")}`;
                 return (
                   <li key={item.href}>
                     <button
                       type="button"
                       onClick={() => setMobileServicesOpen((v) => !v)}
                       aria-expanded={mobileServicesOpen}
+                      aria-controls={subListId}
                       className={`flex min-h-12 w-full cursor-pointer items-center justify-between px-3 py-3 text-base font-medium transition-colors duration-200 hover:text-electric active:bg-silver ${
                         mobileServicesOpen || isActive(item.href)
                           ? "text-electric"
@@ -288,10 +290,27 @@ export default function Header() {
                       }`}
                     >
                       <ul
+                        id={subListId}
+                        inert={!mobileServicesOpen}
                         className={`ml-2 flex max-h-[50vh] flex-col overflow-y-auto overflow-x-hidden border-l border-midnight/10 py-1 ${
                           mobileServicesOpen ? "visible" : "invisible"
                         }`}
                       >
+                        <li>
+                          <Link
+                            href={mappedHref}
+                            aria-current={
+                              pathname === mappedHref ? "page" : undefined
+                            }
+                            className={`-ml-px block min-h-10 border-l-2 px-4 py-2.5 text-sm font-semibold transition-colors duration-200 hover:bg-silver hover:text-electric focus-visible:bg-silver active:bg-silver ${
+                              pathname === mappedHref
+                                ? "border-electric bg-silver text-electric"
+                                : "border-transparent text-midnight"
+                            }`}
+                          >
+                            All {item.label}
+                          </Link>
+                        </li>
                         {SERVICES.map((service) => {
                           const current = pathname.startsWith(service.href);
                           return (

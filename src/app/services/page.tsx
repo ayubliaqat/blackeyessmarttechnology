@@ -15,12 +15,12 @@ export default function ServicesPage() {
         subtitle="Explore our comprehensive suite of advanced surveillance installations, smart electronic security systems, and robust maintenance solutions tailored for residential and commercial properties."
         primaryButton={{
           text: "Get a Quote",
-          href: "/contact",
+          href: "/contact-us",
           icon: ArrowRight,
         }}
         secondaryButton={{
           text: "About Us",
-          href: "/about",
+          href: "/about-us",
           icon: MessageSquare,
         }}
       />

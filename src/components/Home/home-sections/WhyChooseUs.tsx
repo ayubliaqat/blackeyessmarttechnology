@@ -74,7 +74,7 @@ export default function WhyChooseUs() {
                   <p className="max-w-[22ch] text-xs text-softwhite/70">
                     Place your image at{" "}
                     <code className="text-electric">
-                      public/images/wModern_Smart_Security.png
+                      public/images/Modern_Smart_Security.png
                     </code>
                   </p>
                 </div>
@@ -92,7 +92,7 @@ export default function WhyChooseUs() {
           </div>
 
           {/* Right: Heading, short description, short bullets & CTA */}
-          <div className="flex flex-col items-start lg:col-span-6">
+          <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-deepcyan">
               Why Choose BlackEyes
             </span>
@@ -122,13 +122,13 @@ export default function WhyChooseUs() {
               in One Place
             </h2>
 
-            <p className="mt-4 max-w-lg text-[0.95rem] leading-relaxed text-fg-muted md:text-base">
+            <p className="mx-auto mt-4 max-w-lg text-[0.95rem] leading-relaxed text-fg-muted md:text-base lg:mx-0">
               Surveillance, access control, smart automation, and dependable
               support—engineered together without the guesswork.
             </p>
 
             {/* Short, scannable bullets */}
-            <ul className="mt-6 grid w-full max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
+            <ul className="mx-auto mt-6 grid w-full max-w-lg grid-cols-1 gap-3 text-left sm:grid-cols-2 lg:mx-0">
               {POINTS.map(({ icon: Icon, label }) => (
                 <li
                   key={label}
@@ -148,10 +148,10 @@ export default function WhyChooseUs() {
             </ul>
 
             {/* Electric CTA button with hover effects */}
-            <div className="mt-7">
+            <div className="mt-7 w-full sm:w-auto">
               <Link
                 href="/services"
-                className="group/cta relative inline-flex h-12 items-center justify-center gap-2.5 overflow-hidden rounded-pill bg-electric px-7 text-sm font-semibold text-softwhite shadow-[0_10px_26px_-8px_rgba(16,149,192,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-deepcyan hover:shadow-[0_16px_32px_-8px_rgba(15,75,115,0.65)] active:translate-y-0"
+                className="group/cta relative inline-flex h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-pill bg-electric px-7 text-sm font-semibold text-softwhite shadow-[0_10px_26px_-8px_rgba(16,149,192,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-deepcyan hover:shadow-[0_16px_32px_-8px_rgba(15,75,115,0.65)] active:translate-y-0 sm:w-auto"
               >
                 <span
                   aria-hidden="true"

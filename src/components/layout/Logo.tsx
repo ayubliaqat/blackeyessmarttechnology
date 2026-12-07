@@ -15,7 +15,7 @@ export default function Logo({
 }: LogoProps) {
   return (
     <Image
-      src="/images/best-logo.png"
+      src="/images/best-logo.webp"
       alt={`${SITE.name} logo`}
       width={WIDTH}
       height={HEIGHT}
